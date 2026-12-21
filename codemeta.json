@@ -6,6 +6,7 @@
   "datePublished": "2026-12-21",
   "dateModified": "2026-12-21",
   "license": "https://spdx.org/licenses/MIT",
+  "identifier": "https://doi.org/10.5281/zenodo.25482585",
   "codeRepository": "https://github.com/inSeas0n/traefik-codecert",
   "url": "https://jordanendres.com",
   "description": "Pure-Init Lean 4.37.0 real-code formal verification of traefik/traefik v3.8.3 across 12 verified 2026 security advisories (T01-T12), with 98 axiom-locked theorems (<= {propext}), 5/5 Palomar kernels, 144/144 live Pure-Go golden-vector parity (CGO_ENABLED=0), 12/12 isolated TempDir CVE-reintroduction proofs, and 0.9183% project-owned Tier-1 TCB.",

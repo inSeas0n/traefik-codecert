@@ -4,6 +4,14 @@ type: software
 title: "TraefikCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of traefik/traefik v3.8.3"
 version: "1.0.0"
 date-released: "2026-12-21"
+doi: "10.5281/zenodo.25482585"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25482585"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25482584"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license: MIT
 repository-code: "https://github.com/inSeas0n/traefik-codecert"
 url: "https://jordanendres.com"

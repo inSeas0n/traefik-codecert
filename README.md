@@ -12,6 +12,7 @@
 [![Go Parity](https://img.shields.io/badge/Go%20Parity-144%2F144%20(r%3D1.0)-1A56DB.svg)](artifacts/go_parity_reintro_receipt.json)
 [![CVE Reintro](https://img.shields.io/badge/CVE--Reintro-12%2F12%20Caught-C5221F.svg)](artifacts/rc_cve_reintro_receipt.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-475467.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25482584.svg)](https://doi.org/10.5281/zenodo.25482584)
 <!-- fleet:constellation:end -->
 
 `TraefikCodeCert` is a Pure-`Init` Lean `4.37.0` real-code formal verification campaign targeting **`traefik/traefik` tag `v3.8.3`** (`c2f95b0c01003af5c1807f2fe7d1ab75948b8de0`, MIT). It certifies **12 verified 2026 security advisories (`T01–T12`: `11` HIGH + `1` MEDIUM)** across TLS/mTLS isolation, HTTP trailer and Ingress-NGINX header firewalls, connection-bound NTLM/Negotiate pool isolation, and Compress/WASM `os.Root`/Kubernetes namespace bounds.
