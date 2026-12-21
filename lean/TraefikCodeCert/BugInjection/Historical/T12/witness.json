@@ -1,0 +1,17 @@
+{
+  "bug_id": "T12",
+  "case_id": "T12_GHSA-wggr-xpvg-397w",
+  "advisory_id": "GHSA-wggr-xpvg-397w",
+  "upstream_fix_commit": "e1c7efe58a88481a5f956e12f6a87cb1ccf523ac",
+  "patch": "patches/T12_k8s_cross_provider_ns.diff",
+  "witness_token": "WITNESS_T12_K8S_CROSS_PROVIDER_NS",
+  "target_files": [
+    "pkg/provider/kubernetes/crd/kubernetes.go",
+    "pkg/provider/kubernetes/crd/kubernetes_http.go",
+    "pkg/provider/kubernetes/gateway/kubernetes.go",
+    "pkg/provider/kubernetes/ingress/kubernetes.go"
+  ],
+  "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T12/Disproof.lean",
+  "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T12.t12_disproof_buggy_violates_spec",
+  "summary": "Kubernetes providers typed CrossProviderNamespaces as []string instead of *[]string, collapsing explicit empty [] into nil allow-all"
+}

@@ -1,0 +1,62 @@
+diff --git a/pkg/middlewares/compress/acceptencoding.go b/pkg/middlewares/compress/acceptencoding.go
+--- a/pkg/middlewares/compress/acceptencoding.go
++++ b/pkg/middlewares/compress/acceptencoding.go
+@@ -67,43 +67,34 @@
+ 	var encodings []Encoding
+ 
+ 	for _, line := range acceptEncoding {
+-		for rest := line; rest != ""; {
+-			var item string
+-			item, rest, _ = strings.Cut(rest, ",")
++		for item := range strings.SplitSeq(strings.ReplaceAll(line, " ", ""), ",") {
++			parsed := strings.SplitN(item, ";", 2)
++			if len(parsed) == 0 {
++				continue
++			}
+ 
+-			name, params, _ := strings.Cut(item, ";")
+-			name = strings.TrimSpace(name)
+-
+-			if _, ok := supportedEncodings[name]; !ok {
++			if _, ok := supportedEncodings[parsed[0]]; !ok {
+ 				continue
+ 			}
+ 
+ 			// If no "q" parameter is present, the default weight is 1.
+ 			// https://www.rfc-editor.org/rfc/rfc9110.html#name-quality-values
+ 			weight := 1.0
+-			// Whitespace around "=" is tolerated, so that a weight such as "gzip;q = 0" is still honored.
+ 			// The "q" parameter name is case-insensitive.
+-			if key, value, ok := strings.Cut(params, "="); ok && strings.EqualFold(strings.TrimSpace(key), "q") {
+-				weight = parseQValue(strings.TrimSpace(value))
+-			}
++			if len(parsed) > 1 && len(parsed[1]) >= 2 && strings.EqualFold(parsed[1][:2], "q=") {
++				w, _ := strconv.ParseFloat(parsed[1][2:], 64)
+ 
+-			// If the weight is 0, the encoding is not acceptable.
+-			// We can skip the encoding.
+-			if weight == 0 {
+-				continue
+-			}
++				// If the weight is 0, the encoding is not acceptable.
++				// We can skip the encoding.
++				if w == 0 {
++					continue
++				}
+ 
+-			if i := slices.IndexFunc(encodings, func(e Encoding) bool { return e.Type == name }); i >= 0 {
+-				encodings[i].Weight = max(encodings[i].Weight, weight)
+-				continue
+-			}
+-
+-			if encodings == nil {
+-				encodings = make([]Encoding, 0, len(supportedEncodings))
++				weight = w
+ 			}
+ 
+ 			encodings = append(encodings, Encoding{
+-				Type:   name,
++				Type:   parsed[0],
+ 				Weight: weight,
+ 			})
+ 		}

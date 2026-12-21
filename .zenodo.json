@@ -1,0 +1,40 @@
+{
+  "title": "TraefikCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of traefik/traefik v3.8.3",
+  "version": "1.0.0",
+  "publication_date": "2026-12-21",
+  "upload_type": "software",
+  "license": "MIT",
+  "description": "Pure-Init Lean 4.37.0 real-code formal verification campaign certifying 12 verified 2026 security advisories (T01-T12: 11 HIGH, 1 MEDIUM) in traefik/traefik v3.8.3 (commit c2f95b0c01003af5c1807f2fe7d1ab75948b8de0). Ships 98 axiom-locked project-owned theorems (86 zero-axiom, 12 propext-only, zero Classical.choice, zero Quot.sound, zero sorryAx), 5/5 Palomar independent kernel verification across 25 headline theorems, 12 kernel-failing negative controls, Dual-Layer Pure-Go execution (CGO_ENABLED=0) achieving 144/144 live golden-vector parity across 10 targeted pkg/... subpackages (Pearson r = 1.000000) and 72/72 external black-box parity (r = 1.000000), 12/12 isolated TempDir CVE-reintroduction catches (live_repo_unchanged = true), and Anti-Goodhart Dual TCB of 0.9183% project-owned Tier-1 (51 / 5,554 LOC excluding 1,638-LOC verbatim vendored ConstellationCoreSingle.lean; 7,192 full-repo LOC). Independent research by Jordan D. Endres; not affiliated with Google LLC, Google DeepMind, Alphabet Inc., Traefik Labs, or Springer Nature / Nature Portfolio.",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "formal-verification",
+    "lean4",
+    "traefik",
+    "cloud-native-proxy",
+    "go",
+    "security",
+    "palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/traefik-codecert",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.5281/zenodo.25448873",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}

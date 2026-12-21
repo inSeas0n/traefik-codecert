@@ -1,0 +1,35 @@
+diff --git a/pkg/tcp/tls.go b/pkg/tcp/tls.go
+--- a/pkg/tcp/tls.go
++++ b/pkg/tcp/tls.go
+@@ -31,13 +31,7 @@
+ 
+ // ServeTCP terminates the TLS connection.
+ func (t *TLSHandler) ServeTCP(conn WriteCloser) {
+-	tlsConn := tls.Server(TLSConn{WriteCloser: conn, TLSOptionsName: t.TLSOptionsName}, t.Config)
+-	if t.HandshakeTimeout <= 0 {
+-		t.Next.ServeTCP(tlsConn)
+-		return
+-	}
+-
+-	t.Next.ServeTCP(&handshakeConn{Conn: tlsConn, timeout: t.HandshakeTimeout})
++	t.Next.ServeTCP(tls.Server(TLSConn{WriteCloser: conn, TLSOptionsName: t.TLSOptionsName}, t.Config))
+ }
+ 
+ // handshakeConn is a TLS connection that performs its handshake, bounded by a timeout,
+diff --git a/pkg/server/router/tcp/manager.go b/pkg/server/router/tcp/manager.go
+--- a/pkg/server/router/tcp/manager.go
++++ b/pkg/server/router/tcp/manager.go
+@@ -352,10 +352,9 @@
+ 		// The TLS handshake is bounded by the entryPoint readTimeout,
+ 		// as it is for HTTPS routers by the HTTP server.
+ 		handler = &tcp.TLSHandler{
+-			Next:             handler,
+-			Config:           tlsConf,
+-			TLSOptionsName:   tlsOptionsName,
+-			HandshakeTimeout: m.readTimeouts[entryPointName],
++			Next:           handler,
++			Config:         tlsConf,
++			TLSOptionsName: tlsOptionsName,
+ 		}
+ 
+ 		logger.Debug().Msgf("Adding TLS route for %q", routerConfig.Rule)

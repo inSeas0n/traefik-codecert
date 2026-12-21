@@ -1,0 +1,14 @@
+{
+  "bug_id": "T10",
+  "case_id": "T10_GHSA-3rh5-223h-cpwr",
+  "advisory_id": "GHSA-3rh5-223h-cpwr+GHSA-x5pf-cqh3-2gv8",
+  "upstream_fix_commit": "b339c1a8d71fd0ec1e30e9dad7d334598ce23672",
+  "patch": "patches/T10_compress_brotli_zstd_oom.diff",
+  "witness_token": "WITNESS_T10_COMPRESS_BROTLI_ZSTD_OOM",
+  "target_files": [
+    "pkg/middlewares/compress/compress.go"
+  ],
+  "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T10/Disproof.lean",
+  "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T10.t10_disproof_buggy_violates_spec",
+  "summary": "Compress middleware used default Brotli (LGWin 22, >12 MiB) and Zstd (8 MiB window, ~18 MiB) writers enabling unauthenticated OOM"
+}

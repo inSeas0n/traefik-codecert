@@ -1,0 +1,36 @@
+diff --git a/pkg/provider/kubernetes/crd/kubernetes.go b/pkg/provider/kubernetes/crd/kubernetes.go
+--- a/pkg/provider/kubernetes/crd/kubernetes.go
++++ b/pkg/provider/kubernetes/crd/kubernetes.go
+@@ -1895,7 +1895,7 @@
+ // A nil allowList means the option is not set: every namespace is allowed.
+ // A non-nil allowList pointing to an empty (or nil) slice means the option is set to an empty list: every namespace is rejected.
+ func isCrossProviderNamespaceAllowed(allowList *[]string, namespace string) bool {
+-	if allowList == nil {
++	if allowList == nil || len(*allowList) == 0 {
+ 		return true
+ 	}
+ 
+diff --git a/pkg/provider/kubernetes/gateway/kubernetes.go b/pkg/provider/kubernetes/gateway/kubernetes.go
+--- a/pkg/provider/kubernetes/gateway/kubernetes.go
++++ b/pkg/provider/kubernetes/gateway/kubernetes.go
+@@ -2386,7 +2386,7 @@
+ // A nil allowList means the option is not set: every namespace is allowed.
+ // A non-nil allowList pointing to an empty (or nil) slice means the option is set to an empty list: every namespace is rejected.
+ func isCrossProviderNamespaceAllowed(allowList *[]string, namespace string) bool {
+-	if allowList == nil {
++	if allowList == nil || len(*allowList) == 0 {
+ 		return true
+ 	}
+ 
+diff --git a/pkg/provider/kubernetes/ingress/kubernetes.go b/pkg/provider/kubernetes/ingress/kubernetes.go
+--- a/pkg/provider/kubernetes/ingress/kubernetes.go
++++ b/pkg/provider/kubernetes/ingress/kubernetes.go
+@@ -1035,7 +1035,7 @@
+ // A nil CrossProviderNamespaces means the option is not set: every namespace is allowed.
+ // A non-nil CrossProviderNamespaces pointing to an empty (or nil) slice means the option is set to an empty list: every namespace is rejected.
+ func (p *Provider) isCrossProviderNamespaceAllowed(namespace string) bool {
+-	if p.CrossProviderNamespaces == nil {
++	if p.CrossProviderNamespaces == nil || len(*p.CrossProviderNamespaces) == 0 {
+ 		return true
+ 	}
+ 

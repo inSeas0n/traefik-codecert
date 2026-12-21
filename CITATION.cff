@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use TraefikCodeCert in research or formal verification benchmarks, please cite it as below."
+type: software
+title: "TraefikCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of traefik/traefik v3.8.3"
+version: "1.0.0"
+date-released: "2026-12-21"
+license: MIT
+repository-code: "https://github.com/inSeas0n/traefik-codecert"
+url: "https://jordanendres.com"
+abstract: >-
+  Pure-Init Lean 4.37.0 real-code formal verification campaign certifying 12 verified 2026 security
+  advisories (T01-T12: 11 HIGH, 1 MEDIUM) in traefik/traefik v3.8.3 with 98 axiom-locked theorems
+  (<= {propext}, zero Classical.choice), 5/5 Palomar kernels, 144/144 live Pure-Go golden-vector
+  parity (CGO_ENABLED=0), 12/12 isolated TempDir CVE-reintroduction disproofs, and 0.9183%
+  project-owned Tier-1 TCB excluding vendored ConstellationCoreSingle.lean.
+authors:
+  - family-names: Endres
+    given-names: Jordan D.
+    email: jdendres93@gmail.com
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - formal-verification
+  - lean4
+  - traefik
+  - cloud-native-proxy
+  - go
+  - security-advisories
+  - palomar
+references:
+  - type: software
+    title: "constellation-core"
+    authors:
+      - family-names: Endres
+        given-names: Jordan D.
+        orcid: "https://orcid.org/0009-0007-1081-324X"
+    doi: "10.5281/zenodo.25448873"
+    repository-code: "https://github.com/inSeas0n/constellation-core"

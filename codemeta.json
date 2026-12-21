@@ -1,0 +1,35 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "TraefikCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of traefik/traefik v3.8.3",
+  "version": "1.0.0",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/inSeas0n/traefik-codecert",
+  "url": "https://jordanendres.com",
+  "description": "Pure-Init Lean 4.37.0 real-code formal verification of traefik/traefik v3.8.3 across 12 verified 2026 security advisories (T01-T12), with 98 axiom-locked theorems (<= {propext}), 5/5 Palomar kernels, 144/144 live Pure-Go golden-vector parity (CGO_ENABLED=0), 12/12 isolated TempDir CVE-reintroduction proofs, and 0.9183% project-owned Tier-1 TCB.",
+  "programmingLanguage": [
+    "Lean 4",
+    "Go",
+    "Python"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "@id": "https://orcid.org/0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "formal-verification",
+    "lean4",
+    "traefik",
+    "cloud-native-proxy",
+    "go",
+    "security",
+    "palomar"
+  ]
+}

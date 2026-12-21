@@ -1,0 +1,17 @@
+{
+  "bug_id": "T06",
+  "case_id": "T06_GHSA-h7j7-gm2j-mq6j",
+  "advisory_id": "GHSA-h7j7-gm2j-mq6j",
+  "upstream_fix_commit": "ab8bce3363c0261bf7ab8725458ba0bed448b84b",
+  "patch": "patches/T06_ingress_nginx_auth_forgery.diff",
+  "witness_token": "WITNESS_T06_INGRESS_NGINX_AUTH_FORGERY",
+  "target_files": [
+    "pkg/middlewares/ingressnginx/request_uri.go",
+    "pkg/middlewares/ingressnginx/interpolation.go",
+    "pkg/middlewares/ingressnginx/snippet/snippet.go",
+    "pkg/middlewares/customerrors/custom_errors.go"
+  ],
+  "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T06/Disproof.lean",
+  "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T06.t06_disproof_buggy_violates_spec",
+  "summary": "Ingress-NGINX forward auth forwarded client-forged X-Original-Url/Uri/Real-IP/Sent-From headers instead of deriving them from the request"
+}

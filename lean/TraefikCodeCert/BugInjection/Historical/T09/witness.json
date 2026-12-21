@@ -1,0 +1,14 @@
+{
+  "bug_id": "T09",
+  "case_id": "T09_GHSA-jh7r-pf92-7jp8",
+  "advisory_id": "GHSA-jh7r-pf92-7jp8",
+  "upstream_fix_commit": "c1ddad81f6741fee001615f299d8df7623dff73f",
+  "patch": "patches/T09_accept_encoding_alloc_amp.diff",
+  "witness_token": "WITNESS_T09_ACCEPT_ENCODING_ALLOC_AMP",
+  "target_files": [
+    "pkg/middlewares/compress/acceptencoding.go"
+  ],
+  "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T09/Disproof.lean",
+  "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T09.t09_disproof_buggy_violates_spec",
+  "summary": "parseAcceptableEncodings appended duplicate entries per repeated token without deduplication, causing O(N) heap amplification"
+}

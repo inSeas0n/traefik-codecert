@@ -1,0 +1,14 @@
+{
+  "bug_id": "T03",
+  "case_id": "T03_GHSA-9657-c2gv-wjpj",
+  "advisory_id": "GHSA-9657-c2gv-wjpj",
+  "upstream_fix_commit": "7d22f5cfe12bfae2a644f3a972db423919482fa1",
+  "patch": "patches/T03_fqdn_trailing_dot_conflict.diff",
+  "witness_token": "WITNESS_T03_FQDN_TRAILING_DOT_CONFLICT",
+  "target_files": [
+    "pkg/server/aggregator.go"
+  ],
+  "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T03/Disproof.lean",
+  "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T03.t03_disproof_buggy_violates_spec",
+  "summary": "findConflictingRouters omitted strings.TrimSuffix(domain, '.') so example.com and example.com. skipped conflict detection"
+}

@@ -1,0 +1,211 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": ".",
+  "total_cases": 12,
+  "passed_cases": 12,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "T01_GHSA-m3gr-xf9r-m4pm",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 4.32,
+      "matched_tokens": [
+        "WITNESS_T01_FILE_MTLS_UNREADABLE_CA"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_T01_FILE_MTLS_UNREADABLE_CA']",
+      "stdout_tail": "=== RUN   TestCodeCert_T01\n    codecert_file_test.go:158: WITNESS_T01_FILE_MTLS_UNREADABLE_CA: T01_V01 ServersTransport.RootCAs retained mismatch\n--- FAIL: TestCodeCert_T01 (0.01s)\nFAIL\nFAIL\tgithub.com/traefik/traefik/v3/pkg/provider/file\t0.124s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "T02_GHSA-h422-c34x-hh7w",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 13.307,
+      "matched_tokens": [
+        "WITNESS_T02_EP_TLS_OPTIONS_ALIASING"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_T02_EP_TLS_OPTIONS_ALIASING']",
+      "stdout_tail": "=== RUN   TestCodeCert_T02\n    codecert_server_test.go:95: WITNESS_T02_EP_TLS_OPTIONS_ALIASING: T02_V01 r1.TLS aliased to r2.TLS (r1=\"opt-2\" want=\"opt-1\" ptrEq=true)\n--- FAIL: TestCodeCert_T02 (0.00s)\nFAIL\nFAIL\tgithub.com/traefik/traefik/v3/pkg/server\t0.120s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "T03_GHSA-9657-c2gv-wjpj",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 13.464,
+      "matched_tokens": [
+        "WITNESS_T03_FQDN_TRAILING_DOT_CONFLICT"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_T03_FQDN_TRAILING_DOT_CONFLICT']",
+      "stdout_tail": "=== RUN   TestCodeCert_T03\n    codecert_server_test.go:136: WITNESS_T03_FQDN_TRAILING_DOT_CONFLICT: T03_V01 h1=\"example.com\"(tls-opt-1) h2=\"example.com.\"(tls-opt-2) gotConflict=false want=true\n--- FAIL: TestCodeCert_T03 (0.00s)\nFAIL\nFAIL\tgithub.com/traefik/traefik/v3/pkg/server\t0.127s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "T04_GHSA-7vpc-68c2-vjw4",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 4.596,
+      "matched_tokens": [
+        "WITNESS_T04_TCP_TLS_HANDSHAKE_TIMEOUT"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_T04_TCP_TLS_HANDSHAKE_TIMEOUT']",
+      "stdout_tail": "=== RUN   TestCodeCert_T04\n    codecert_tcp_test.go:157: WITNESS_T04_TCP_TLS_HANDSHAKE_TIMEOUT: T04_V01 stalled TLS handshake hung past 50ms deadline\n--- FAIL: TestCodeCert_T04 (0.21s)\nFAIL\nFAIL\tgithub.com/traefik/traefik/v3/pkg/tcp\t0.314s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "T05_CVE-2026-88004",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 10.652,
+      "matched_tokens": [
+        "WITNESS_T05_REQUEST_TRAILER_SMUGGLING"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_T05_REQUEST_TRAILER_SMUGGLING']",
+      "stdout_tail": "=== RUN   TestCodeCert_T05\n    codecert_httputil_test.go:106: WITNESS_T05_REQUEST_TRAILER_SMUGGLING: T05_V01 stripped=false (want true) names=1 (want 1) outTrailer=map[X-Forwarded-User:[admin]]\n--- FAIL: TestCodeCert_T05 (0.00s)\nFAIL\nFAIL\tgithub.com/traefik/traefik/v3/pkg/proxy/httputil\t0.111s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "T06_GHSA-h7j7-gm2j-mq6j",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 10.406,
+      "matched_tokens": [
+        "WITNESS_T06_INGRESS_NGINX_AUTH_FORGERY"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_T06_INGRESS_NGINX_AUTH_FORGERY']",
+      "stdout_tail": "=== RUN   TestCodeCert_T06\n    codecert_snippet_test.go:120: WITNESS_T06_INGRESS_NGINX_AUTH_FORGERY: T06_V01 origURI=\"/forged/bypass\"(want \"/orig/secret\") scheme=\"https\"(want \"http\") sentFromDel=false realIP=\"127.0.0.1\"(want \"198.51.100.10\")\n--- FAIL: TestCodeCert_T06 (0.00s)\nFAIL\nFAIL\tgithub.com/traefik/traefik/v3/pkg/middlewares/ingressnginx/snippet\t0.121s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "T07_GHSA-p956-6gvv-mxqp",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 3.341,
+      "matched_tokens": [
+        "WITNESS_T07_KERBEROS_PROXY_AUTH_POOL"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_T07_KERBEROS_PROXY_AUTH_POOL']",
+      "stdout_tail": "=== RUN   TestCodeCert_T07\n    codecert_kerberos_test.go:130: WITNESS_T07_KERBEROS_PROXY_AUTH_POOL: T07_V01 gotDed=false want=true (shared=1 ded=0)\n--- FAIL: TestCodeCert_T07 (0.00s)\nFAIL\nFAIL\tgithub.com/traefik/traefik/v3/pkg/server/service/kerberos\t0.483s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "T08_GHSA-53qr-784g-cj35",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 10.135,
+      "matched_tokens": [
+        "WITNESS_T08_FASTPROXY_NTLM_POOL_LEAK"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_T08_FASTPROXY_NTLM_POOL_LEAK']",
+      "stdout_tail": "=== RUN   TestCodeCert_T08\n    codecert_fast_test.go:125: WITNESS_T08_FASTPROXY_NTLM_POOL_LEAK: T08_V01 gotStuck=false (want true) sharedIdle=1 (want 0)\n--- FAIL: TestCodeCert_T08 (0.01s)\nFAIL\nFAIL\tgithub.com/traefik/traefik/v3/pkg/proxy/fast\t0.113s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "T09_GHSA-jh7r-pf92-7jp8",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 10.61,
+      "matched_tokens": [
+        "WITNESS_T09_ACCEPT_ENCODING_ALLOC_AMP"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_T09_ACCEPT_ENCODING_ALLOC_AMP']",
+      "stdout_tail": "=== RUN   TestCodeCert_T09\n    codecert_compress_test.go:82: WITNESS_T09_ACCEPT_ENCODING_ALLOC_AMP: T09_V01 hdr=\"gzip, gzip, gzip, gzip, gzip, gzip\" gotLen=6(want 1) gotMaxMilli=1000(want 1000)\n--- FAIL: TestCodeCert_T09 (0.00s)\nFAIL\nFAIL\tgithub.com/traefik/traefik/v3/pkg/middlewares/compress\t0.113s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "T10_GHSA-3rh5-223h-cpwr",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 9.75,
+      "matched_tokens": [
+        "WITNESS_T10_COMPRESS_BROTLI_ZSTD_OOM"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_T10_COMPRESS_BROTLI_ZSTD_OOM']",
+      "stdout_tail": "=== RUN   TestCodeCert_T10\n    codecert_compress_test.go:145: WITNESS_T10_COMPRESS_BROTLI_ZSTD_OOM: Brotli writer allocated 11631472 B (> 6291456 B cap)\n--- FAIL: TestCodeCert_T10 (0.01s)\nFAIL\nFAIL\tgithub.com/traefik/traefik/v3/pkg/middlewares/compress\t0.118s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "T11_GHSA-mr26-95m4-7g93",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 5.104,
+      "matched_tokens": [
+        "WITNESS_T11_WASM_MOUNT_SYMLINK_ESCAPE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_T11_WASM_MOUNT_SYMLINK_ESCAPE']",
+      "stdout_tail": "=== RUN   TestCodeCert_T11\n    codecert_plugins_test.go:132: WITNESS_T11_WASM_MOUNT_SYMLINK_ESCAPE: WASM guest escaped mount via symlink! code=200 body=\"TOP-SECRET-CONTENT\"\n--- FAIL: TestCodeCert_T11 (0.07s)\nFAIL\nFAIL\tgithub.com/traefik/traefik/v3/pkg/plugins\t0.221s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "T12_GHSA-wggr-xpvg-397w",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 6.814,
+      "matched_tokens": [
+        "WITNESS_T12_K8S_CROSS_PROVIDER_NS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_T12_K8S_CROSS_PROVIDER_NS']",
+      "stdout_tail": "=== RUN   TestCodeCert_T12\n    codecert_k8s_crd_test.go:85: WITNESS_T12_K8S_CROSS_PROVIDER_NS: T12_V01 mode=\"empty\" ns=\"default\" gotAllowed=true gotRefAllowed=true want=false\n--- FAIL: TestCodeCert_T12 (0.01s)\nFAIL\nFAIL\tgithub.com/traefik/traefik/v3/pkg/provider/kubernetes/crd\t0.096s\nFAIL",
+      "stderr_tail": ""
+    }
+  ],
+  "generated_utc": "2026-12-21T07:50:17Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.3",
+  "format": "kaggle_harbor_v1_3_seed_pack",
+  "repo": "traefik-codecert",
+  "language": "go",
+  "domain": "go_cloud_native_proxy",
+  "isolated_from_public_hf_export": true,
+  "overlap_with_hf_export_count": 0,
+  "seed_count": 4,
+  "seeds": [
+    {
+      "seed_id": "harbor_go_traefik_seed_01_ip_allowlist_cidr",
+      "harbor_schema_version": "1.3",
+      "language": "go",
+      "domain": "go_cloud_native_proxy",
+      "subsystem": "ip_allowlist_cidr_containment",
+      "upstream_repo": "https://github.com/traefik/traefik",
+      "upstream_tag": "v3.8.3",
+      "target_files": [
+        "pkg/ip/checker.go"
+      ],
+      "disjoint_from_public_hf_export": true,
+      "objective": "Prove IPv4/IPv6 CIDR containment soundness, IPv4-mapped IPv6 canonicalization equivalence, and fail-closed rejection on malformed remote addresses in pkg/ip/checker.go using Pure-Init Lean 4.37.0 with live Go parity.",
+      "verification_contract": {
+        "lean_axioms_max": [
+          "propext"
+        ],
+        "go_cgo_enabled": 0,
+        "min_golden_vectors": 40
+      }
+    },
+    {
+      "seed_id": "harbor_go_traefik_seed_02_wrr_loadbalancer_weights",
+      "harbor_schema_version": "1.3",
+      "language": "go",
+      "domain": "go_cloud_native_proxy",
+      "subsystem": "weighted_round_robin_deadline_heap",
+      "upstream_repo": "https://github.com/traefik/traefik",
+      "upstream_tag": "v3.8.3",
+      "target_files": [
+        "pkg/server/service/loadbalancer/wrr/wrr.go"
+      ],
+      "disjoint_from_public_hf_export": true,
+      "objective": "Prove Weighted Round-Robin (WRR) deadline monotonicity, strict exclusion of zero-weight or unhealthy servers, and proportional selection fairness in pkg/server/service/loadbalancer/wrr/wrr.go with live Go parity.",
+      "verification_contract": {
+        "lean_axioms_max": [
+          "propext"
+        ],
+        "go_cgo_enabled": 0,
+        "min_golden_vectors": 40
+      }
+    },
+    {
+      "seed_id": "harbor_go_traefik_seed_03_circuit_breaker_fsm",
+      "harbor_schema_version": "1.3",
+      "language": "go",
+      "domain": "go_cloud_native_proxy",
+      "subsystem": "circuit_breaker_tri_state_fsm",
+      "upstream_repo": "https://github.com/traefik/traefik",
+      "upstream_tag": "v3.8.3",
+      "target_files": [
+        "pkg/middlewares/circuitbreaker/circuit_breaker.go"
+      ],
+      "disjoint_from_public_hf_export": true,
+      "objective": "Prove tri-state Closed/Open/Recovering circuit breaker reachability safety and fallback-code enforcement under error-rate threshold triggers via ConstellationCore.Protocol.TransSys in Pure-Init Lean 4.37.0 with live Go parity.",
+      "verification_contract": {
+        "lean_axioms_max": [
+          "propext"
+        ],
+        "go_cgo_enabled": 0,
+        "min_golden_vectors": 40
+      }
+    },
+    {
+      "seed_id": "harbor_go_traefik_seed_04_strip_prefix_path_bounds",
+      "harbor_schema_version": "1.3",
+      "language": "go",
+      "domain": "go_cloud_native_proxy",
+      "subsystem": "strip_prefix_url_normalization",
+      "upstream_repo": "https://github.com/traefik/traefik",
+      "upstream_tag": "v3.8.3",
+      "target_files": [
+        "pkg/middlewares/stripprefix/strip_prefix.go"
+      ],
+      "disjoint_from_public_hf_export": true,
+      "objective": "Prove URL prefix stripping leading-slash preservation, X-Forwarded-Prefix recording consistency, and RawPath/Path synchronization invariants in pkg/middlewares/stripprefix/strip_prefix.go with live Go parity.",
+      "verification_contract": {
+        "lean_axioms_max": [
+          "propext"
+        ],
+        "go_cgo_enabled": 0,
+        "min_golden_vectors": 40
+      }
+    }
+  ]
+}

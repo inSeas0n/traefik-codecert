@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  CUDA_VISIBLE_DEVICES: "-1"
+  HIPPO_TELEMETRY: "0"
+  CONNECTOME_DISABLE_LEDGER: "1"
+  PYTHONUTF8: "1"
+  ELAN_NO_UPDATE: "1"
+  CGO_ENABLED: "0"
+  GOTOOLCHAIN: "local"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify SHA256SUMS.txt
+        run: sha256sum -c SHA256SUMS.txt
+
+      - name: Set up Go 1.27
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.4"
+          cache: false
+
+      - name: Set up Python 3.12 and uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install elan & Lean 4.37.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Pure-Init Lean 4.37.0 Proof Tower, Verify Axioms & Emit Golden Vectors
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean
+          git diff --exit-code ../artifacts/golden_vectors.json
+          for f in neg/neg_*.lean; do
+            if lake env lean -D warningAsError=true -D warn.sorry=true "$f"; then
+              echo "Negative control unexpectedly passed: $f"
+              exit 1
+            fi
+          done
+
+      - name: Shallow-clone pinned traefik v3.8.3 (read-only) & warm GOMODCACHE
+        run: |
+          git clone --depth 1 --branch v3.8.3 https://github.com/traefik/traefik.git third_party/traefik
+          test "$(git -C third_party/traefik rev-parse HEAD)" = "c2f95b0c01003af5c1807f2fe7d1ab75948b8de0"
+          (cd third_party/traefik && go mod download)
+          (cd harness && go mod download)
+
+      - name: Run Dual-Layer Pure-Go Parity (144/144) & Isolated TempDir CVE-Reintro (12/12)
+        run: |
+          python -m scripts.run_cve_reintro . --spec artifacts/cve_reintro_spec.json --pretty
+
+      - name: Run Trust Boundary Audit, Offline Audit & Pytest Suite
+        run: |
+          python scripts/trust_audit.py self-test --pretty
+          python scripts/trust_audit.py boundary . --pretty
+          python scripts/audit_live_traefik.py . --pretty
+          uv run --no-project --with pytest --with ruff pytest tests/ -v -p no:cacheprovider
+          uv run --no-project --with ruff ruff check scripts/ tests/

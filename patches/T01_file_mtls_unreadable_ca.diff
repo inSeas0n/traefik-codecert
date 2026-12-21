@@ -1,0 +1,48 @@
+diff --git a/pkg/provider/file/file.go b/pkg/provider/file/file.go
+--- a/pkg/provider/file/file.go
++++ b/pkg/provider/file/file.go
+@@ -270,7 +270,13 @@
+ 				var caCerts []types.FileOrContent
+ 
+ 				for _, caFile := range options.ClientAuth.CAFiles {
+-					caCerts = append(caCerts, readCA(ctx, caFile))
++					content, err := caFile.Read()
++					if err != nil {
++						log.Ctx(ctx).Error().Err(err).Send()
++						continue
++					}
++
++					caCerts = append(caCerts, types.FileOrContent(content))
+ 				}
+ 				options.ClientAuth.CAFiles = caCerts
+ 
+@@ -330,7 +336,13 @@
+ 
+ 			var rootCAs []types.FileOrContent
+ 			for _, rootCA := range st.RootCAs {
+-				rootCAs = append(rootCAs, readCA(ctx, rootCA))
++				content, err := rootCA.Read()
++				if err != nil {
++					log.Ctx(ctx).Error().Err(err).Send()
++					continue
++				}
++
++				rootCAs = append(rootCAs, types.FileOrContent(content))
+ 			}
+ 
+ 			st.RootCAs = rootCAs
+@@ -366,7 +378,13 @@
+ 
+ 			var rootCAs []types.FileOrContent
+ 			for _, rootCA := range st.TLS.RootCAs {
+-				rootCAs = append(rootCAs, readCA(ctx, rootCA))
++				content, err := rootCA.Read()
++				if err != nil {
++					log.Ctx(ctx).Error().Err(err).Send()
++					continue
++				}
++
++				rootCAs = append(rootCAs, types.FileOrContent(content))
+ 			}
+ 
+ 			st.TLS.RootCAs = rootCAs

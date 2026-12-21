@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0.0",
+  "repo_root": ".",
+  "upstream_target": "traefik/traefik@v3.8.3",
+  "passed": true,
+  "verdict": "PASS_DUAL_LAYER_PARITY_AND_REINTRO",
+  "live_repo_unchanged": true,
+  "layer1a_blackbox": {
+    "passed": true,
+    "checked_vectors": 72,
+    "pearson_r": 1.0
+  },
+  "layer1b_whitebox_parity": {
+    "passed": true,
+    "subpackages_tested": 10,
+    "checked_vectors": 144,
+    "mismatches": 0,
+    "pearson_r": 1.0,
+    "u_curve_divergence": false,
+    "by_advisory": [
+      {
+        "advisory": "T01",
+        "checked": 12,
+        "mismatches": 0
+      },
+      {
+        "advisory": "T02",
+        "checked": 12,
+        "mismatches": 0
+      },
+      {
+        "advisory": "T03",
+        "checked": 12,
+        "mismatches": 0
+      },
+      {
+        "advisory": "T04",
+        "checked": 12,
+        "mismatches": 0
+      },
+      {
+        "advisory": "T05",
+        "checked": 12,
+        "mismatches": 0
+      },
+      {
+        "advisory": "T06",
+        "checked": 12,
+        "mismatches": 0
+      },
+      {
+        "advisory": "T07",
+        "checked": 12,
+        "mismatches": 0
+      },
+      {
+        "advisory": "T08",
+        "checked": 12,
+        "mismatches": 0
+      },
+      {
+        "advisory": "T09",
+        "checked": 12,
+        "mismatches": 0
+      },
+      {
+        "advisory": "T10",
+        "checked": 12,
+        "mismatches": 0
+      },
+      {
+        "advisory": "T11",
+        "checked": 12,
+        "mismatches": 0
+      },
+      {
+        "advisory": "T12",
+        "checked": 12,
+        "mismatches": 0
+      }
+    ]
+  },
+  "layer2_cve_reintro": {
+    "total_cases": 12,
+    "passed_cases": 12,
+    "surrogate_anchor_pearson_r": 1.0,
+    "cases": [
+      {
+        "case_id": "T01_GHSA-m3gr-xf9r-m4pm",
+        "subpkg": "./pkg/provider/file",
+        "patch": "patches/T01_file_mtls_unreadable_ca.diff",
+        "patch_sha256": "7182af743da438e983aaf30623f167158593a3c26a38560438a38ba657ff0321",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_T01_FILE_MTLS_UNREADABLE_CA",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "T02_GHSA-h422-c34x-hh7w",
+        "subpkg": "./pkg/server",
+        "patch": "patches/T02_ep_tls_options_aliasing.diff",
+        "patch_sha256": "91b0d764bdc61363be244c48be501b4edb5705ed6a5041a55eb6d9043a236ffa",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_T02_EP_TLS_OPTIONS_ALIASING",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "T03_GHSA-9657-c2gv-wjpj",
+        "subpkg": "./pkg/server",
+        "patch": "patches/T03_fqdn_trailing_dot_conflict.diff",
+        "patch_sha256": "bc648bdd4ce5b1bd774d89ada1e5a976f277e2ac7c4a37c96ad49bfb7e84f446",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_T03_FQDN_TRAILING_DOT_CONFLICT",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "T04_GHSA-7vpc-68c2-vjw4",
+        "subpkg": "./pkg/tcp",
+        "patch": "patches/T04_tcp_tls_handshake_timeout.diff",
+        "patch_sha256": "2777f6ab492707e77e6f1aeda8b1015a6117044f4364270f970f74bc80d136a7",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_T04_TCP_TLS_HANDSHAKE_TIMEOUT",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "T05_CVE-2026-88004",
+        "subpkg": "./pkg/proxy/httputil",
+        "patch": "patches/T05_request_trailer_smuggling.diff",
+        "patch_sha256": "3e46cc6a5b313269d20080a320db50e15845bfae706b51c0e9f3cb6022dc281d",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_T05_REQUEST_TRAILER_SMUGGLING",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "T06_GHSA-h7j7-gm2j-mq6j",
+        "subpkg": "./pkg/middlewares/ingressnginx/snippet",
+        "patch": "patches/T06_ingress_nginx_auth_forgery.diff",
+        "patch_sha256": "2b9410cc727235e3160ddb6ec7deae3986a2ee0f69e2559b1f4e54e16078e3b5",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_T06_INGRESS_NGINX_AUTH_FORGERY",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "T07_GHSA-p956-6gvv-mxqp",
+        "subpkg": "./pkg/server/service/kerberos",
+        "patch": "patches/T07_kerberos_proxy_auth_pool.diff",
+        "patch_sha256": "48b1f0fcf15a1814bc213e0087364a68d472eeca41c9db4b2213e67b56dd0990",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_T07_KERBEROS_PROXY_AUTH_POOL",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "T08_GHSA-53qr-784g-cj35",
+        "subpkg": "./pkg/proxy/fast",
+        "patch": "patches/T08_fastproxy_ntlm_pool_leak.diff",
+        "patch_sha256": "62af4140d67978e10c4dc18e4387f56aa2fa8533d19746314e82272dc6c333b0",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_T08_FASTPROXY_NTLM_POOL_LEAK",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "T09_GHSA-jh7r-pf92-7jp8",
+        "subpkg": "./pkg/middlewares/compress",
+        "patch": "patches/T09_accept_encoding_alloc_amp.diff",
+        "patch_sha256": "13d2cef7dfc9ea6678ff41facab598e6d26eca1b9953cb91863c04576cf84c39",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_T09_ACCEPT_ENCODING_ALLOC_AMP",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "T10_GHSA-3rh5-223h-cpwr",
+        "subpkg": "./pkg/middlewares/compress",
+        "patch": "patches/T10_compress_brotli_zstd_oom.diff",
+        "patch_sha256": "87b1b7ea0356c254527e15a21e82a00a1b5de47aa5f65aab2073770acd58671e",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_T10_COMPRESS_BROTLI_ZSTD_OOM",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "T11_GHSA-mr26-95m4-7g93",
+        "subpkg": "./pkg/plugins",
+        "patch": "patches/T11_wasm_mount_symlink_escape.diff",
+        "patch_sha256": "360b806f43c3e7f1bbae544688b15670d1072dc9e2b18bd220272ada8b7c615e",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_T11_WASM_MOUNT_SYMLINK_ESCAPE",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      },
+      {
+        "case_id": "T12_GHSA-wggr-xpvg-397w",
+        "subpkg": "./pkg/provider/kubernetes/crd",
+        "patch": "patches/T12_k8s_cross_provider_ns.diff",
+        "patch_sha256": "f8ce2d6effd4872d63ece1b22a8e26b53eaa0e45cae2eaa8d9fac4831b45ef98",
+        "patch_sha256_verified": true,
+        "witness_token": "WITNESS_T12_K8S_CROSS_PROVIDER_NS",
+        "exit_code": 1,
+        "verdict": "PASS_BUG_CAUGHT",
+        "passed": true
+      }
+    ]
+  }
+}

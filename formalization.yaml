@@ -1,0 +1,199 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "TraefikCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification & 12/12 Bug-Injection Suite for traefik/traefik v3.8.3"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorryAx, 0 native_decide, 0 Classical.choice,
+    0 Quot.sound; axioms strictly <= {propext}) real-code formal verification of TLS/mTLS
+    isolation, HTTP request trailer and Ingress-NGINX header firewalls, connection-bound
+    NTLM/Negotiate pool isolation, and Compress/WASM os.Root/Kubernetes cross-provider
+    namespace bounds in `traefik/traefik` pinned read-only at official release tag `v3.8.3`
+    (`c2f95b0c01003af5c1807f2fe7d1ab75948b8de0`, MIT) across 12 verified 2026 security
+    advisories (`T01-T12`: 11 HIGH, 1 MEDIUM). Vendors verbatim `ConstellationCoreSingle.lean`
+    (`HEAD 08a1612`, strictly excluded from the project-owned Tier-1 TCB denominator) to
+    certify 98 audited project theorems (86 zero-axiom `[]`, 12 `[propext]`-only; 25 curated
+    headline theorems restated and axiom-pinned in `lean/Challenge.lean`), paired with
+    Dual-Layer Pure-Go (`CGO_ENABLED=0`, `go1.27.4`) differential parity across 144
+    deterministic accept and reject golden vectors (72/72 black-box + 144/144 white-box across
+    10 targeted `pkg/...` subpackages, 0 mismatches, Pearson r = 1.0), 12/12 kernel-failing
+    negative controls (`lean/neg/`), 12/12 isolated `TemporaryDirectory()` CVE-reintroduction
+    `PASS_BUG_CAUGHT` runs, and 5/5 Palomar independent Lean 4 kernel replay.
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.NI"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68Q60"
+    - "68M14"
+    - "68M15"
+
+sources:
+  - title: "traefik/traefik: The Cloud Native Application Proxy (tag v3.8.3, commit c2f95b0c01003af5c1807f2fe7d1ab75948b8de0)"
+    authors:
+      - "Traefik Labs and The Traefik Contributors"
+    id: "https://github.com/traefik/traefik/tree/c2f95b0c01003af5c1807f2fe7d1ab75948b8de0"
+    type: "software"
+    location: "pkg/provider/file/file.go, pkg/server/aggregator.go, pkg/tcp/tls.go, pkg/server/router/tcp/manager.go, pkg/server/routerfactory.go, pkg/proxy/httputil/proxy.go, pkg/middlewares/ingressnginx/{request_uri,interpolation}.go, pkg/middlewares/ingressnginx/snippet/{snippet,connectionheader}.go, pkg/middlewares/customerrors/custom_errors.go, pkg/server/service/kerberos/roundtripper.go, pkg/proxy/fast/{connpool,proxy}.go, pkg/middlewares/compress/{acceptencoding,compress}.go, pkg/plugins/{middlewarewasm,wasip,wasip_mounts,wazero_mounts}.go, pkg/provider/kubernetes/{crd,gateway,ingress}/kubernetes.go"
+    relationship: "formalizes"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream Go Traefik release v3.8.3. All 12/12 verified 2026 advisories (T01-T12) are patched in c2f95b0c01; bounded offline defensive audit confirmed 0 unpatched live vulnerabilities."
+  - title: "ConstellationCore: Pure-Init Lean 4.37.0 Shared Proof Canon (v1.0.0, commit 08a1612)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25448873"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean"
+    relationship: "other"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Bit-exact vendored shared proof canon providing Protocol.TransSys, Reachable, InvPreserved, and inv_holds_all_reachable; strictly excluded from project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://github.com/inSeas0n/constellation-core"
+    relationship: "builds-on"
+    note: "Vendors bit-exact ConstellationCoreSingle.lean (HEAD 08a1612, 1,984 raw lines, 1,638 code LOC) under lean/Vendor/."
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: "Methodological reference for the BugInjection/ and comparator/ non-vacuity verification pattern. Independent research; not affiliated with Google LLC or Google DeepMind."
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: "Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean, formalization.yaml (v0.4), and comparator.json convention (arXiv:2611.21749)."
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning
+        (strictly `<= {propext}`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorryAx`,
+        `0` `native_decide`), `12/12` kernel-failing negative controls (`lean/neg/`), Dual-Layer
+        Pure-Go (`CGO_ENABLED=0`, `go1.27.4`) differential parity over `144` golden vectors
+        (`72/72` black-box + `144/144` white-box across `10` subpackages, `0` mismatches,
+        `r = 1.0`), `12/12` `BugInjection/Historical/T01..T12/` disproofs, isolated TempDir
+        `cve-reintro` (`12/12` `PASS_BUG_CAUGHT`), and `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + Pure-Go verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4
+    Neon (XHigh); all Lean 4.37.0 proofs, BugInjection disproofs, negative controls, live Go
+    parity checks, TempDir CVE-reintroductions, and 5-kernel replays (`lean-kernel-challenge`,
+    `leanchecker-paranoid`, `nanoda_bin`, `con-leche`, `con-ron`) were independently
+    machine-checked. Independent research by Jordan D. Endres; not affiliated with, endorsed by,
+    sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc.,
+    Traefik Labs, or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 52 positive Pure-Init Lean 4.37.0 modules under `lean/` (`Vendor/ConstellationCoreSingle.lean`,
+    `TraefikCodeCert/Spec/*`, `TraefikCodeCert/Proofs/*`, `TraefikCodeCert/BugInjection/Historical/T01..T12/*`,
+    `TraefikCodeCert/BugInjection/All.lean`, `TraefikCodeCert.lean`, `Challenge.lean`, `VerifyAxioms.lean`,
+    `EmitGoldenVectors.lean`; 114/114 Lake jobs, 0 `sorry`, 0 Mathlib, 0 `native_decide`,
+    0 `Classical.choice`, 0 `Quot.sound`, axioms strictly `<= {propext}`), 12 kernel-failing negative
+    controls (`lean/neg/`), 12 surgical reverse Go diffs (`patches/T01..T12_*.diff`), 10 disposable
+    white-box Go subpackage tests (`patches/codecert_*_test.go`), and external black-box Pure-Go
+    harness (`harness/parity_test.go`). `lean/Challenge.lean` restates and axiom-pins 25 headline theorems.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  lean_pos_files: 52
+  lean_neg_files: 12
+  total_vectors: 144
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "cd lean && lake build && cd .. && agy-verify publish-audit --repos traefik-codecert --include-staging --check-staging-meta --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "TraefikCodeCert.Proofs.MasterSoundness.traefik_v3_8_3_master_soundness"
+      file: "lean/TraefikCodeCert/Proofs/MasterSoundness.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.Proofs.TlsIsolationProofs.t01_file_ca_fail_closed_sound"
+      file: "lean/TraefikCodeCert/Proofs/TlsIsolationProofs.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.Proofs.TlsIsolationProofs.t02_entrypoint_tls_isolation_sound"
+      file: "lean/TraefikCodeCert/Proofs/TlsIsolationProofs.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.Proofs.TlsIsolationProofs.t03_trailing_dot_conflict_sound"
+      file: "lean/TraefikCodeCert/Proofs/TlsIsolationProofs.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.Proofs.TlsIsolationProofs.t04_tcp_tls_handshake_bounded_sound"
+      file: "lean/TraefikCodeCert/Proofs/TlsIsolationProofs.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.Proofs.HeaderFirewallProofs.t05_request_trailers_stripped_sound"
+      file: "lean/TraefikCodeCert/Proofs/HeaderFirewallProofs.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.Proofs.HeaderFirewallProofs.t06_ingress_auth_identity_derived_sound"
+      file: "lean/TraefikCodeCert/Proofs/HeaderFirewallProofs.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.Proofs.NtlmPoolProofs.t07_proxy_auth_connection_bound_sound"
+      file: "lean/TraefikCodeCert/Proofs/NtlmPoolProofs.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.Proofs.NtlmPoolProofs.t08_fast_proxy_pool_isolation_sound"
+      file: "lean/TraefikCodeCert/Proofs/NtlmPoolProofs.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.Proofs.BoundsSandboxProofs.t09_accept_encoding_bounded_sound"
+      file: "lean/TraefikCodeCert/Proofs/BoundsSandboxProofs.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.Proofs.BoundsSandboxProofs.t10_compress_memory_capped_sound"
+      file: "lean/TraefikCodeCert/Proofs/BoundsSandboxProofs.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.Proofs.BoundsSandboxProofs.t11_wasm_root_confinement_sound"
+      file: "lean/TraefikCodeCert/Proofs/BoundsSandboxProofs.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.Proofs.BoundsSandboxProofs.t12_k8s_empty_cross_provider_deny_all_sound"
+      file: "lean/TraefikCodeCert/Proofs/BoundsSandboxProofs.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.BugInjection.Historical.T01.t01_disproof_buggy_violates_spec"
+      file: "lean/TraefikCodeCert/BugInjection/Historical/T01/Disproof.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.BugInjection.Historical.T02.t02_disproof_buggy_violates_spec"
+      file: "lean/TraefikCodeCert/BugInjection/Historical/T02/Disproof.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.BugInjection.Historical.T03.t03_disproof_buggy_violates_spec"
+      file: "lean/TraefikCodeCert/BugInjection/Historical/T03/Disproof.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.BugInjection.Historical.T04.t04_disproof_buggy_violates_spec"
+      file: "lean/TraefikCodeCert/BugInjection/Historical/T04/Disproof.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.BugInjection.Historical.T05.t05_disproof_buggy_violates_spec"
+      file: "lean/TraefikCodeCert/BugInjection/Historical/T05/Disproof.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.BugInjection.Historical.T06.t06_disproof_buggy_violates_spec"
+      file: "lean/TraefikCodeCert/BugInjection/Historical/T06/Disproof.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.BugInjection.Historical.T07.t07_disproof_buggy_violates_spec"
+      file: "lean/TraefikCodeCert/BugInjection/Historical/T07/Disproof.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.BugInjection.Historical.T08.t08_disproof_buggy_violates_spec"
+      file: "lean/TraefikCodeCert/BugInjection/Historical/T08/Disproof.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.BugInjection.Historical.T09.t09_disproof_buggy_violates_spec"
+      file: "lean/TraefikCodeCert/BugInjection/Historical/T09/Disproof.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.BugInjection.Historical.T10.t10_disproof_buggy_violates_spec"
+      file: "lean/TraefikCodeCert/BugInjection/Historical/T10/Disproof.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.BugInjection.Historical.T11.t11_disproof_buggy_violates_spec"
+      file: "lean/TraefikCodeCert/BugInjection/Historical/T11/Disproof.lean"
+      sorry_count: 0
+    - declaration: "TraefikCodeCert.BugInjection.Historical.T12.t12_disproof_buggy_violates_spec"
+      file: "lean/TraefikCodeCert/BugInjection/Historical/T12/Disproof.lean"
+      sorry_count: 0
+
+comparator:
+  manifest: "comparator.json"
+  domain_manifest: "comparator/traefik.json"
+  comparator_hash: "bf14fb3521348a73ec074fc1ea9e6977fa53a3ca12d7364770f757675ea5a39f"

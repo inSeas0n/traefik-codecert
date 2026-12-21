@@ -1,0 +1,520 @@
+{
+  "schema_version": "1.0.0",
+  "repo_root": ".",
+  "passed": true,
+  "verdict": "PASS_TRUST_BOUNDARY",
+  "max_tier1_ratio": 0.05,
+  "anti_goodhart_vendor_excluded": true,
+  "vendor_sha256_verified": true,
+  "files_scanned_project_owned": 68,
+  "files_scanned_full_repo": 69,
+  "four_strata_project_owned": {
+    "stratum1_tier1_spec_loc": 51,
+    "stratum2_tier2_model_loc": 497,
+    "stratum3_disjoint_proof_loc": 1960,
+    "stratum4_safe_host_loc": 3046,
+    "verified_lean_project_loc": 2457,
+    "disjoint_proof_lean_loc": 1960,
+    "total_project_owned_loc": 5554,
+    "tier1_ratio": 0.009183,
+    "tier1_pct": 0.9183,
+    "strata_sum_matches_total": true
+  },
+  "five_strata_full_repo": {
+    "stratum1_tier1_spec_loc": 51,
+    "stratum2_tier2_model_loc": 497,
+    "stratum3_disjoint_proof_loc": 1960,
+    "stratum4_safe_host_loc": 3046,
+    "stratum5_vendored_canon_loc": 1638,
+    "total_full_repo_loc": 7192,
+    "tier1_full_repo_ratio": 0.007091,
+    "tier1_full_repo_pct": 0.7091
+  },
+  "lean_violations": [],
+  "go_violations": [],
+  "per_file": [
+    {
+      "path": "harness/parity_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 428,
+      "violations": []
+    },
+    {
+      "path": "lean/Challenge.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 158,
+      "violations": []
+    },
+    {
+      "path": "lean/EmitGoldenVectors.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 389,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/All.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 36,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T01/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 15,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T01/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T01/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 6,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T02/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 12,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T02/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 11,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T02/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 6,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T03/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 13,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T03/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T03/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 8,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T04/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 13,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T04/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 9,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T04/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 6,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T05/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 11,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T05/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T05/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 6,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T06/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 13,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T06/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 12,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T06/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 29,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T07/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 14,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T07/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 9,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T07/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 9,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T08/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 12,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T08/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T08/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 6,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T09/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 12,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T09/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 9,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T09/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 11,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T10/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 13,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T10/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T10/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 6,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T11/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 12,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T11/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 10,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T11/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 8,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T12/Disproof.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 11,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T12/NonVacuity.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 9,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/BugInjection/Historical/T12/Witness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 5,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/Proofs/BoundsSandboxProofs.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 358,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/Proofs/HeaderFirewallProofs.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 75,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/Proofs/MasterSoundness.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 52,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/Proofs/NtlmPoolProofs.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 103,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/Proofs/TlsIsolationProofs.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 204,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/Spec/BoundsSandbox.lean",
+      "language": "lean",
+      "stratum": "stratum2_tier2_model",
+      "loc": 171,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/Spec/HeaderFirewall.lean",
+      "language": "lean",
+      "stratum": "stratum2_tier2_model",
+      "loc": 95,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/Spec/NtlmPool.lean",
+      "language": "lean",
+      "stratum": "stratum2_tier2_model",
+      "loc": 105,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/Spec/SecuritySpec.lean",
+      "language": "lean",
+      "stratum": "stratum1_tier1_spec",
+      "loc": 51,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert/Spec/TlsIsolation.lean",
+      "language": "lean",
+      "stratum": "stratum2_tier2_model",
+      "loc": 126,
+      "violations": []
+    },
+    {
+      "path": "lean/TraefikCodeCert.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 12,
+      "violations": []
+    },
+    {
+      "path": "lean/Vendor/ConstellationCoreSingle.lean",
+      "language": "lean",
+      "stratum": "stratum5_vendored_canon",
+      "loc": 1638,
+      "violations": []
+    },
+    {
+      "path": "lean/VerifyAxioms.lean",
+      "language": "lean",
+      "stratum": "stratum3_disjoint_proof",
+      "loc": 197,
+      "violations": []
+    },
+    {
+      "path": "patches/codecert_compress_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 159,
+      "violations": []
+    },
+    {
+      "path": "patches/codecert_fast_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 123,
+      "violations": []
+    },
+    {
+      "path": "patches/codecert_file_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 168,
+      "violations": []
+    },
+    {
+      "path": "patches/codecert_httputil_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 108,
+      "violations": []
+    },
+    {
+      "path": "patches/codecert_k8s_crd_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 86,
+      "violations": []
+    },
+    {
+      "path": "patches/codecert_kerberos_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 129,
+      "violations": []
+    },
+    {
+      "path": "patches/codecert_plugins_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 173,
+      "violations": []
+    },
+    {
+      "path": "patches/codecert_server_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 131,
+      "violations": []
+    },
+    {
+      "path": "patches/codecert_snippet_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 117,
+      "violations": []
+    },
+    {
+      "path": "patches/codecert_tcp_test.go",
+      "language": "go",
+      "stratum": "stratum4_safe_host",
+      "loc": 159,
+      "violations": []
+    },
+    {
+      "path": "scripts/audit_live_traefik.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 171,
+      "violations": []
+    },
+    {
+      "path": "scripts/export_hf_bugs.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 116,
+      "violations": []
+    },
+    {
+      "path": "scripts/run_cve_reintro.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 240,
+      "violations": []
+    },
+    {
+      "path": "scripts/run_go_witness.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 76,
+      "violations": []
+    },
+    {
+      "path": "scripts/trust_audit.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 421,
+      "violations": []
+    },
+    {
+      "path": "tests/test_traefik.py",
+      "language": "python",
+      "stratum": "stratum4_safe_host",
+      "loc": 241,
+      "violations": []
+    }
+  ]
+}

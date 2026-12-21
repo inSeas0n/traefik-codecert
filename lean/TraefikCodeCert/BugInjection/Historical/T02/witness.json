@@ -1,0 +1,14 @@
+{
+  "bug_id": "T02",
+  "case_id": "T02_GHSA-h422-c34x-hh7w",
+  "advisory_id": "GHSA-h422-c34x-hh7w",
+  "upstream_fix_commit": "2a68f5a670bc87e648a302d848852bf243049fdf",
+  "patch": "patches/T02_ep_tls_options_aliasing.diff",
+  "witness_token": "WITNESS_T02_EP_TLS_OPTIONS_ALIASING",
+  "target_files": [
+    "pkg/server/aggregator.go"
+  ],
+  "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T02/Disproof.lean",
+  "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T02.t02_disproof_buggy_violates_spec",
+  "summary": "applyModel assigned shared m.TLS pointer without DeepCopy, letting router 2 overwrite router 1 TLS config"
+}

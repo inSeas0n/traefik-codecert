@@ -1,0 +1,17 @@
+{
+  "bug_id": "T11",
+  "case_id": "T11_GHSA-mr26-95m4-7g93",
+  "advisory_id": "GHSA-mr26-95m4-7g93",
+  "upstream_fix_commit": "91bc124cb4ffd17beec5f2f5cc17014949c02fa1",
+  "patch": "patches/T11_wasm_mount_symlink_escape.diff",
+  "witness_token": "WITNESS_T11_WASM_MOUNT_SYMLINK_ESCAPE",
+  "target_files": [
+    "pkg/plugins/middlewarewasm.go",
+    "pkg/plugins/wasip.go",
+    "pkg/plugins/wasip_mounts.go",
+    "pkg/plugins/wazero_mounts.go"
+  ],
+  "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T11/Disproof.lean",
+  "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T11.t11_disproof_buggy_violates_spec",
+  "summary": "WASM plugin mounts used raw WithDirMount without os.Root confinement, permitting symlink traversal outside the mount root"
+}

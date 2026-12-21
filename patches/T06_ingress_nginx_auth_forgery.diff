@@ -1,0 +1,89 @@
+diff --git a/pkg/middlewares/ingressnginx/snippet/snippet.go b/pkg/middlewares/ingressnginx/snippet/snippet.go
+--- a/pkg/middlewares/ingressnginx/snippet/snippet.go
++++ b/pkg/middlewares/ingressnginx/snippet/snippet.go
+@@ -605,36 +605,19 @@
+ 		forwardReq.Header.Set(userAgentHeader, "")
+ 	}
+ 
+-	forwardReq.Header.Del(xRealIP)
+ 	if clientIP, _, err := net.SplitHostPort(req.RemoteAddr); err == nil {
+ 		forwardReq.Header.Set(forward.XForwardedFor, clientIP)
+-		forwardReq.Header.Set(xRealIP, realIP(req, clientIP))
+ 	}
+ 
+ 	forwardReq.Header.Del(xForwardedMethod)
+-	forwardReq.Header.Del(xOriginalMethod)
+ 	if req.Method != "" {
+ 		forwardReq.Header.Set(xForwardedMethod, req.Method)
+-		forwardReq.Header.Set(xOriginalMethod, req.Method)
+-	}
+-
+-	scheme := "http"
++	}
++
++	forwardReq.Header.Set(forward.XForwardedProto, "http")
+ 	if req.TLS != nil {
+-		scheme = "https"
+-	}
+-	forwardReq.Header.Set(forward.XForwardedProto, scheme)
+-
+-	// X-Scheme is $pass_access_scheme in ingress-nginx:
+-	// with use-forwarded-headers, it comes from X-Forwarded-Proto,
+-	// so the auth service sees https behind a load balancer that terminates TLS.
+-	// The entrypoint removes X-Forwarded-Proto when it does not trust the source, and then sets it from the connection:
+-	// its value is either trusted or the connection scheme.
+-	// The entrypoint sets ws or wss for a WebSocket upgrade request, where ingress-nginx keeps $scheme.
+-	accessScheme := scheme
+-	if proto := req.Header.Get(forward.XForwardedProto); proto != "" && proto != "ws" && proto != "wss" {
+-		accessScheme = proto
+-	}
+-	forwardReq.Header.Set(xScheme, accessScheme)
++		forwardReq.Header.Set(forward.XForwardedProto, "https")
++	}
+ 
+ 	forwardReq.Header.Del(forward.XForwardedHost)
+ 	if req.Host != "" {
+@@ -642,28 +625,9 @@
+ 	}
+ 
+ 	forwardReq.Header.Del(xForwardedURI)
+-	if forwardedURI := req.URL.RequestURI(); forwardedURI != "" {
+-		forwardReq.Header.Set(xForwardedURI, forwardedURI)
+-	}
+-
+-	// $request_uri in ingress-nginx: the URI sent by the client, before any rewrite.
+-	requestURI := ingressnginx.RequestURI(req)
+-
+-	forwardReq.Header.Del(xOriginalURI)
+-	forwardReq.Header.Del(xAuthRequestRedirect)
+-	if requestURI != "" {
+-		forwardReq.Header.Set(xOriginalURI, requestURI)
+-		// The auth-request-redirect annotation is not supported,
+-		// so the value is the request URI, as in ingress-nginx without this annotation.
+-		forwardReq.Header.Set(xAuthRequestRedirect, requestURI)
+-	}
+-
+-	// X-Original-URL is $scheme://$http_host$request_uri in ingress-nginx.
+-	forwardReq.Header.Set(xOriginalURL, scheme+"://"+req.Host+requestURI)
+-
+-	// xSentFrom is set to "nginx-ingress-controller" by ingress-nginx.
+-	// Traefik does not claim to be ingress-nginx: it only removes the client value.
+-	forwardReq.Header.Del(xSentFrom)
++	if req.URL.RequestURI() != "" {
++		forwardReq.Header.Set(xForwardedURI, req.URL.RequestURI())
++	}
+ }
+ 
+ // realIP returns the X-Real-IP value of the auth request: $remote_addr in ingress-nginx.
+diff --git a/pkg/middlewares/customerrors/custom_errors.go b/pkg/middlewares/customerrors/custom_errors.go
+--- a/pkg/middlewares/customerrors/custom_errors.go
++++ b/pkg/middlewares/customerrors/custom_errors.go
+@@ -183,7 +183,7 @@
+ 		utils.CopyHeaders(pageReq.Header, c.forwardNginxHeaders)
+ 		pageReq.Header.Set("X-Code", strconv.Itoa(code))
+ 		pageReq.Header.Set("X-Format", req.Header.Get("Accept"))
+-		pageReq.Header.Set("X-Original-Uri", originalURI)
++		pageReq.Header.Set("X-Original-Uri", req.URL.RequestURI())
+ 		if requestID := req.Header.Get("X-Request-ID"); requestID != "" {
+ 			pageReq.Header.Set("X-Request-ID", requestID)
+ 		}

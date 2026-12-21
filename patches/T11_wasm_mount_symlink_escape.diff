@@ -1,0 +1,34 @@
+diff --git a/pkg/plugins/middlewarewasm.go b/pkg/plugins/middlewarewasm.go
+--- a/pkg/plugins/middlewarewasm.go
++++ b/pkg/plugins/middlewarewasm.go
+@@ -95,13 +95,17 @@
+ 	if len(b.settings.Mounts) > 0 {
+ 		fsConfig := wazero.NewFSConfig()
+ 		for _, mount := range b.settings.Mounts {
++			withDir := fsConfig.WithDirMount
+ 			prefix, readOnly := strings.CutSuffix(mount, ":ro")
++			if readOnly {
++				withDir = fsConfig.WithReadOnlyDirMount
++			}
+ 			parts := strings.Split(prefix, ":")
+ 			switch {
+ 			case len(parts) == 1:
+-				fsConfig = withRootMount(fsConfig, parts[0], parts[0], readOnly)
++				fsConfig = withDir(parts[0], parts[0])
+ 			case len(parts) == 2:
+-				fsConfig = withRootMount(fsConfig, parts[0], parts[1], readOnly)
++				fsConfig = withDir(parts[0], parts[1])
+ 			default:
+ 				return nil, nil, fmt.Errorf("invalid directory %q", mount)
+ 			}
+diff --git a/pkg/plugins/wasip.go b/pkg/plugins/wasip.go
+--- a/pkg/plugins/wasip.go
++++ b/pkg/plugins/wasip.go
+@@ -31,7 +31,6 @@
+ 
+ 		if len(settings.Mounts) > 0 {
+ 			builder.WithDirs(settings.Mounts...)
+-			builder.WithWrappers(confineMounts)
+ 		}
+ 
+ 		ctx, sys, err := builder.Instantiate(ctx, runtime)

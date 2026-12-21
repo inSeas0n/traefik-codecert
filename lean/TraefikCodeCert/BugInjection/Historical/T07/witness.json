@@ -1,0 +1,14 @@
+{
+  "bug_id": "T07",
+  "case_id": "T07_GHSA-p956-6gvv-mxqp",
+  "advisory_id": "GHSA-p956-6gvv-mxqp",
+  "upstream_fix_commit": "244b3532300971752ce34a8e9df2e60ac21bf981",
+  "patch": "patches/T07_kerberos_proxy_auth_pool.diff",
+  "witness_token": "WITNESS_T07_KERBEROS_PROXY_AUTH_POOL",
+  "target_files": [
+    "pkg/server/service/kerberos/roundtripper.go"
+  ],
+  "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T07/Disproof.lean",
+  "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T07.t07_disproof_buggy_violates_spec",
+  "summary": "Kerberos RoundTripper omitted Proxy-Authorization when checking NTLM/Negotiate, dispatching connection-bound auth on the shared pool"
+}

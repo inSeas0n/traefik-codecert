@@ -1,0 +1,18 @@
+diff --git a/pkg/proxy/fast/proxy.go b/pkg/proxy/fast/proxy.go
+--- a/pkg/proxy/fast/proxy.go
++++ b/pkg/proxy/fast/proxy.go
+@@ -274,14 +274,6 @@
+ 	// request on that connection to the same backend reuses that pool to keep relying on the authenticated connection.
+ 	// Proxy-Authorization is checked as well, as ForwardAuth forwards it to the auth server.
+ 	connPool := p.connPool
+-	if stickyPools, ok := ctx.Value(connPoolsKey).(*stickyConnPools); ok {
+-		if dedicated := stickyPools.get(p.connPool); dedicated != nil {
+-			connPool = dedicated
+-		} else if containsNTLMorNegotiate(req.Header.Values("Authorization")) ||
+-			containsNTLMorNegotiate(req.Header.Values("Proxy-Authorization")) {
+-			connPool = stickyPools.stick(p.connPool)
+-		}
+-	}
+ 
+ 	for {
+ 		select {

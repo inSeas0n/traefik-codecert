@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0.0",
+  "upstream_repo": "https://github.com/traefik/traefik",
+  "upstream_tag": "v3.8.3",
+  "upstream_commit": "c2f95b0c01003af5c1807f2fe7d1ab75948b8de0",
+  "copy_ignore": [
+    ".git",
+    "lean/.lake",
+    ".venv",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "third_party/traefik/docs",
+    "third_party/traefik/webui",
+    "third_party/traefik/integration"
+  ],
+  "cases": [
+    {
+      "case_id": "T01_GHSA-m3gr-xf9r-m4pm",
+      "bug_id": "T01",
+      "advisory_id": "GHSA-m3gr-xf9r-m4pm",
+      "severity": "HIGH",
+      "cvss": "7.5",
+      "cwe": "CWE-636",
+      "first_fixed_tag": "v3.8.1",
+      "upstream_fix_commit": "91b05e57bfa6c59d2785aece2eed72c1f36185cf",
+      "pillar": "tls_isolation",
+      "target_files": [
+        "pkg/provider/file/file.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/T01_file_mtls_unreadable_ca.diff",
+      "patch_sha256": "7182af743da438e983aaf30623f167158593a3c26a38560438a38ba657ff0321",
+      "patch_cwd": "third_party/traefik",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./pkg/provider/file",
+        "TestCodeCert_T01",
+        "WITNESS_T01_FILE_MTLS_UNREADABLE_CA"
+      ],
+      "expected_tokens": [
+        "WITNESS_T01_FILE_MTLS_UNREADABLE_CA"
+      ],
+      "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T01/Disproof.lean",
+      "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T01.t01_disproof_buggy_violates_spec",
+      "summary": "File provider ignored unreadable CA files instead of retaining them so downstream mTLS fails closed"
+    },
+    {
+      "case_id": "T02_GHSA-h422-c34x-hh7w",
+      "bug_id": "T02",
+      "advisory_id": "GHSA-h422-c34x-hh7w",
+      "severity": "HIGH",
+      "cvss": "7.5",
+      "cwe": "CWE-287",
+      "first_fixed_tag": "v3.8.1",
+      "upstream_fix_commit": "2a68f5a670bc87e648a302d848852bf243049fdf",
+      "pillar": "tls_isolation",
+      "target_files": [
+        "pkg/server/aggregator.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/T02_ep_tls_options_aliasing.diff",
+      "patch_sha256": "91b0d764bdc61363be244c48be501b4edb5705ed6a5041a55eb6d9043a236ffa",
+      "patch_cwd": "third_party/traefik",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./pkg/server",
+        "TestCodeCert_T02",
+        "WITNESS_T02_EP_TLS_OPTIONS_ALIASING"
+      ],
+      "expected_tokens": [
+        "WITNESS_T02_EP_TLS_OPTIONS_ALIASING"
+      ],
+      "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T02/Disproof.lean",
+      "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T02.t02_disproof_buggy_violates_spec",
+      "summary": "applyModel shared m.TLS pointer across routers on the same entryPoint without DeepCopy"
+    },
+    {
+      "case_id": "T03_GHSA-9657-c2gv-wjpj",
+      "bug_id": "T03",
+      "advisory_id": "GHSA-9657-c2gv-wjpj",
+      "severity": "MEDIUM",
+      "cvss": "5.9",
+      "cwe": "CWE-295",
+      "first_fixed_tag": "v3.8.0",
+      "upstream_fix_commit": "7d22f5cfe12bfae2a644f3a972db423919482fa1",
+      "pillar": "tls_isolation",
+      "target_files": [
+        "pkg/server/aggregator.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/T03_fqdn_trailing_dot_conflict.diff",
+      "patch_sha256": "bc648bdd4ce5b1bd774d89ada1e5a976f277e2ac7c4a37c96ad49bfb7e84f446",
+      "patch_cwd": "third_party/traefik",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./pkg/server",
+        "TestCodeCert_T03",
+        "WITNESS_T03_FQDN_TRAILING_DOT_CONFLICT"
+      ],
+      "expected_tokens": [
+        "WITNESS_T03_FQDN_TRAILING_DOT_CONFLICT"
+      ],
+      "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T03/Disproof.lean",
+      "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T03.t03_disproof_buggy_violates_spec",
+      "summary": "findConflictingRouters omitted trailing-dot canonicalization allowing conflicting TLS options on FQDN hosts"
+    },
+    {
+      "case_id": "T04_GHSA-7vpc-68c2-vjw4",
+      "bug_id": "T04",
+      "advisory_id": "GHSA-7vpc-68c2-vjw4",
+      "severity": "HIGH",
+      "cvss": "7.5",
+      "cwe": "CWE-770",
+      "first_fixed_tag": "v3.8.3",
+      "upstream_fix_commit": "2472a325af9f6b4d55ba3db0fc580cad11ec2e4f",
+      "pillar": "tls_isolation",
+      "target_files": [
+        "pkg/tcp/tls.go",
+        "pkg/server/router/tcp/manager.go",
+        "pkg/server/routerfactory.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/T04_tcp_tls_handshake_timeout.diff",
+      "patch_sha256": "2777f6ab492707e77e6f1aeda8b1015a6117044f4364270f970f74bc80d136a7",
+      "patch_cwd": "third_party/traefik",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./pkg/tcp",
+        "TestCodeCert_T04",
+        "WITNESS_T04_TCP_TLS_HANDSHAKE_TIMEOUT"
+      ],
+      "expected_tokens": [
+        "WITNESS_T04_TCP_TLS_HANDSHAKE_TIMEOUT"
+      ],
+      "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T04/Disproof.lean",
+      "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T04.t04_disproof_buggy_violates_spec",
+      "summary": "TCP router TLS termination omitted entryPoint ReadTimeout handshake deadline enabling stalled handshake exhaustion"
+    },
+    {
+      "case_id": "T05_CVE-2026-88004",
+      "bug_id": "T05",
+      "advisory_id": "CVE-2026-88004",
+      "severity": "HIGH",
+      "cvss": "7.5",
+      "cwe": "CWE-436",
+      "first_fixed_tag": "v3.7.13",
+      "upstream_fix_commit": "55bbda4f65e0f9c533c870983a767a7081126db7",
+      "pillar": "header_firewall",
+      "target_files": [
+        "pkg/proxy/httputil/proxy.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/T05_request_trailer_smuggling.diff",
+      "patch_sha256": "3e46cc6a5b313269d20080a320db50e15845bfae706b51c0e9f3cb6022dc281d",
+      "patch_cwd": "third_party/traefik",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./pkg/proxy/httputil",
+        "TestCodeCert_T05",
+        "WITNESS_T05_REQUEST_TRAILER_SMUGGLING"
+      ],
+      "expected_tokens": [
+        "WITNESS_T05_REQUEST_TRAILER_SMUGGLING"
+      ],
+      "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T05/Disproof.lean",
+      "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T05.t05_disproof_buggy_violates_spec",
+      "summary": "Reverse proxy forwarded untrusted client request trailer values to backends after middleware sanitization"
+    },
+    {
+      "case_id": "T06_GHSA-h7j7-gm2j-mq6j",
+      "bug_id": "T06",
+      "advisory_id": "GHSA-h7j7-gm2j-mq6j",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "cwe": "CWE-290",
+      "first_fixed_tag": "v3.8.3",
+      "upstream_fix_commit": "ab8bce3363c0261bf7ab8725458ba0bed448b84b",
+      "pillar": "header_firewall",
+      "target_files": [
+        "pkg/middlewares/ingressnginx/request_uri.go",
+        "pkg/middlewares/ingressnginx/interpolation.go",
+        "pkg/middlewares/ingressnginx/snippet/snippet.go",
+        "pkg/middlewares/customerrors/custom_errors.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/T06_ingress_nginx_auth_forgery.diff",
+      "patch_sha256": "2b9410cc727235e3160ddb6ec7deae3986a2ee0f69e2559b1f4e54e16078e3b5",
+      "patch_cwd": "third_party/traefik",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./pkg/middlewares/ingressnginx/snippet",
+        "TestCodeCert_T06",
+        "WITNESS_T06_INGRESS_NGINX_AUTH_FORGERY"
+      ],
+      "expected_tokens": [
+        "WITNESS_T06_INGRESS_NGINX_AUTH_FORGERY"
+      ],
+      "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T06/Disproof.lean",
+      "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T06.t06_disproof_buggy_violates_spec",
+      "summary": "Ingress-NGINX forward auth forwarded client-forged X-Original-Url/Uri/Real-IP/Sent-From identity headers"
+    },
+    {
+      "case_id": "T07_GHSA-p956-6gvv-mxqp",
+      "bug_id": "T07",
+      "advisory_id": "GHSA-p956-6gvv-mxqp",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "cwe": "CWE-287",
+      "first_fixed_tag": "v3.7.18",
+      "upstream_fix_commit": "244b3532300971752ce34a8e9df2e60ac21bf981",
+      "pillar": "ntlm_pool",
+      "target_files": [
+        "pkg/server/service/kerberos/roundtripper.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/T07_kerberos_proxy_auth_pool.diff",
+      "patch_sha256": "48b1f0fcf15a1814bc213e0087364a68d472eeca41c9db4b2213e67b56dd0990",
+      "patch_cwd": "third_party/traefik",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./pkg/server/service/kerberos",
+        "TestCodeCert_T07",
+        "WITNESS_T07_KERBEROS_PROXY_AUTH_POOL"
+      ],
+      "expected_tokens": [
+        "WITNESS_T07_KERBEROS_PROXY_AUTH_POOL"
+      ],
+      "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T07/Disproof.lean",
+      "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T07.t07_disproof_buggy_violates_spec",
+      "summary": "Kerberos RoundTripper omitted Proxy-Authorization when detecting connection-bound NTLM/Negotiate schemes"
+    },
+    {
+      "case_id": "T08_GHSA-53qr-784g-cj35",
+      "bug_id": "T08",
+      "advisory_id": "GHSA-53qr-784g-cj35",
+      "severity": "HIGH",
+      "cvss": "8.1",
+      "cwe": "CWE-488",
+      "first_fixed_tag": "v3.7.14",
+      "upstream_fix_commit": "30800cf13bf30eb36587b6b23eded474d4102050",
+      "pillar": "ntlm_pool",
+      "target_files": [
+        "pkg/proxy/fast/connpool.go",
+        "pkg/proxy/fast/proxy.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/T08_fastproxy_ntlm_pool_leak.diff",
+      "patch_sha256": "62af4140d67978e10c4dc18e4387f56aa2fa8533d19746314e82272dc6c333b0",
+      "patch_cwd": "third_party/traefik",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./pkg/proxy/fast",
+        "TestCodeCert_T08",
+        "WITNESS_T08_FASTPROXY_NTLM_POOL_LEAK"
+      ],
+      "expected_tokens": [
+        "WITNESS_T08_FASTPROXY_NTLM_POOL_LEAK"
+      ],
+      "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T08/Disproof.lean",
+      "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T08.t08_disproof_buggy_violates_spec",
+      "summary": "FastProxy connection pool returned NTLM/Negotiate-authenticated backend sockets to the global shared idle pool"
+    },
+    {
+      "case_id": "T09_GHSA-jh7r-pf92-7jp8",
+      "bug_id": "T09",
+      "advisory_id": "GHSA-jh7r-pf92-7jp8",
+      "severity": "HIGH",
+      "cvss": "7.5",
+      "cwe": "CWE-770",
+      "first_fixed_tag": "v3.8.3",
+      "upstream_fix_commit": "c1ddad81f6741fee001615f299d8df7623dff73f",
+      "pillar": "bounds_sandbox",
+      "target_files": [
+        "pkg/middlewares/compress/acceptencoding.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/T09_accept_encoding_alloc_amp.diff",
+      "patch_sha256": "13d2cef7dfc9ea6678ff41facab598e6d26eca1b9953cb91863c04576cf84c39",
+      "patch_cwd": "third_party/traefik",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./pkg/middlewares/compress",
+        "TestCodeCert_T09",
+        "WITNESS_T09_ACCEPT_ENCODING_ALLOC_AMP"
+      ],
+      "expected_tokens": [
+        "WITNESS_T09_ACCEPT_ENCODING_ALLOC_AMP"
+      ],
+      "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T09/Disproof.lean",
+      "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T09.t09_disproof_buggy_violates_spec",
+      "summary": "Compress Accept-Encoding parser performed unbounded per-token allocations without deduplication or RFC 9110 qvalue validation"
+    },
+    {
+      "case_id": "T10_GHSA-3rh5-223h-cpwr",
+      "bug_id": "T10",
+      "advisory_id": "GHSA-3rh5-223h-cpwr+GHSA-x5pf-cqh3-2gv8",
+      "severity": "HIGH",
+      "cvss": "7.5",
+      "cwe": "CWE-770",
+      "first_fixed_tag": "v3.8.0",
+      "upstream_fix_commit": "b339c1a8d71fd0ec1e30e9dad7d334598ce23672",
+      "pillar": "bounds_sandbox",
+      "target_files": [
+        "pkg/middlewares/compress/compress.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/T10_compress_brotli_zstd_oom.diff",
+      "patch_sha256": "87b1b7ea0356c254527e15a21e82a00a1b5de47aa5f65aab2073770acd58671e",
+      "patch_cwd": "third_party/traefik",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./pkg/middlewares/compress",
+        "TestCodeCert_T10",
+        "WITNESS_T10_COMPRESS_BROTLI_ZSTD_OOM"
+      ],
+      "expected_tokens": [
+        "WITNESS_T10_COMPRESS_BROTLI_ZSTD_OOM"
+      ],
+      "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T10/Disproof.lean",
+      "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T10.t10_disproof_buggy_violates_spec",
+      "summary": "Compress middleware used unbounded default Brotli and Zstd encoders enabling unauthenticated memory exhaustion"
+    },
+    {
+      "case_id": "T11_GHSA-mr26-95m4-7g93",
+      "bug_id": "T11",
+      "advisory_id": "GHSA-mr26-95m4-7g93",
+      "severity": "HIGH",
+      "cvss": "8.6",
+      "cwe": "CWE-59",
+      "first_fixed_tag": "v3.8.1",
+      "upstream_fix_commit": "91bc124cb4ffd17beec5f2f5cc17014949c02fa1",
+      "pillar": "bounds_sandbox",
+      "target_files": [
+        "pkg/plugins/middlewarewasm.go",
+        "pkg/plugins/wasip.go",
+        "pkg/plugins/wasip_mounts.go",
+        "pkg/plugins/wazero_mounts.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/T11_wasm_mount_symlink_escape.diff",
+      "patch_sha256": "360b806f43c3e7f1bbae544688b15670d1072dc9e2b18bd220272ada8b7c615e",
+      "patch_cwd": "third_party/traefik",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./pkg/plugins",
+        "TestCodeCert_T11",
+        "WITNESS_T11_WASM_MOUNT_SYMLINK_ESCAPE"
+      ],
+      "expected_tokens": [
+        "WITNESS_T11_WASM_MOUNT_SYMLINK_ESCAPE"
+      ],
+      "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T11/Disproof.lean",
+      "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T11.t11_disproof_buggy_violates_spec",
+      "summary": "WASM plugin mounts used host DirFS without os.Root confinement allowing symlink traversal outside mounted directories"
+    },
+    {
+      "case_id": "T12_GHSA-wggr-xpvg-397w",
+      "bug_id": "T12",
+      "advisory_id": "GHSA-wggr-xpvg-397w",
+      "severity": "HIGH",
+      "cvss": "7.7",
+      "cwe": "CWE-863",
+      "first_fixed_tag": "v3.8.1",
+      "upstream_fix_commit": "e1c7efe58a88481a5f956e12f6a87cb1ccf523ac",
+      "pillar": "bounds_sandbox",
+      "target_files": [
+        "pkg/provider/kubernetes/crd/kubernetes.go",
+        "pkg/provider/kubernetes/crd/kubernetes_http.go",
+        "pkg/provider/kubernetes/gateway/kubernetes.go",
+        "pkg/provider/kubernetes/ingress/kubernetes.go"
+      ],
+      "category": "Historical",
+      "mode": "fail_detect",
+      "patch": "patches/T12_k8s_cross_provider_ns.diff",
+      "patch_sha256": "f8ce2d6effd4872d63ece1b22a8e26b53eaa0e45cae2eaa8d9fac4831b45ef98",
+      "patch_cwd": "third_party/traefik",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_go_witness.py",
+        "./pkg/provider/kubernetes/crd",
+        "TestCodeCert_T12",
+        "WITNESS_T12_K8S_CROSS_PROVIDER_NS"
+      ],
+      "expected_tokens": [
+        "WITNESS_T12_K8S_CROSS_PROVIDER_NS"
+      ],
+      "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T12/Disproof.lean",
+      "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T12.t12_disproof_buggy_violates_spec",
+      "summary": "Kubernetes providers treated explicit empty crossProviderNamespaces: [] as unrestricted allow-all instead of deny-all"
+    }
+  ]
+}

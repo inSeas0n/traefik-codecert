@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "defensive_offline_static_audit_zero_live_probing",
+  "upstream_repo": "https://github.com/traefik/traefik",
+  "upstream_tag": "v3.8.3",
+  "upstream_commit": "c2f95b0c01003af5c1807f2fe7d1ab75948b8de0",
+  "live_network_probing": false,
+  "weaponized_payloads": false,
+  "total_checks": 12,
+  "passed_checks": 12,
+  "unpatched_defects_found": 0,
+  "auto_embargo_latched": false,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "upstream_security_policy_url": "https://github.com/traefik/traefik/security/advisories",
+  "checks": [
+    {
+      "check_id": "AUDIT_T01_FILE_READCA_FAIL_CLOSED",
+      "target_file": "pkg/provider/file/file.go",
+      "passed": true,
+      "detail": "readCA_callsites=3"
+    },
+    {
+      "check_id": "AUDIT_T02_AGGREGATOR_TLS_DEEPCOPY",
+      "target_file": "pkg/server/aggregator.go",
+      "passed": true,
+      "detail": "verified cp.TLS = m.TLS.DeepCopy()"
+    },
+    {
+      "check_id": "AUDIT_T03_AGGREGATOR_TRAILING_DOT_TRIM",
+      "target_file": "pkg/server/aggregator.go",
+      "passed": true,
+      "detail": "verified strings.TrimSuffix trailing-dot canonicalization"
+    },
+    {
+      "check_id": "AUDIT_T04_TCP_TLS_HANDSHAKE_TIMEOUT",
+      "target_file": "pkg/tcp/tls.go",
+      "passed": true,
+      "detail": "verified handshakeConn timeout wrapper and entryPoint readTimeout wiring"
+    },
+    {
+      "check_id": "AUDIT_T05_REQUEST_TRAILERS_STRIPPED",
+      "target_file": "pkg/proxy/httputil/proxy.go",
+      "passed": true,
+      "detail": "verified httputil pr.Out.Trailer value stripping and fast proxy hop-header strip"
+    },
+    {
+      "check_id": "AUDIT_T06_INGRESS_NGINX_IDENTITY_HEADERS",
+      "target_file": "pkg/middlewares/ingressnginx/snippet/snippet.go",
+      "passed": true,
+      "detail": "verified ingress-nginx auth identity header derivation and pre-rewrite URI capture"
+    },
+    {
+      "check_id": "AUDIT_T07_KERBEROS_PROXY_AUTH_BOUND",
+      "target_file": "pkg/server/service/kerberos/roundtripper.go",
+      "passed": true,
+      "detail": "verified kerberos RoundTripper checks both Authorization and Proxy-Authorization"
+    },
+    {
+      "check_id": "AUDIT_T08_FASTPROXY_STICKY_POOL_ISOLATION",
+      "target_file": "pkg/proxy/fast/proxy.go",
+      "passed": true,
+      "detail": "verified fast proxy stickyConnPools isolation for Authorization and Proxy-Authorization"
+    },
+    {
+      "check_id": "AUDIT_T09_ACCEPT_ENCODING_NO_AMP",
+      "target_file": "pkg/middlewares/compress/acceptencoding.go",
+      "passed": true,
+      "detail": "verified bounded deduplicated Accept-Encoding parser and RFC 9110 parseQValue"
+    },
+    {
+      "check_id": "AUDIT_T10_COMPRESS_BROTLI_ZSTD_CAPS",
+      "target_file": "pkg/middlewares/compress/compress.go",
+      "passed": true,
+      "detail": "verified Brotli (Q5/LGWin18) and Zstd (SpeedFastest/C1/LowerMem/128KiB) caps"
+    },
+    {
+      "check_id": "AUDIT_T11_WASM_OS_ROOT_CONFINEMENT",
+      "target_file": "pkg/plugins/middlewarewasm.go",
+      "passed": true,
+      "detail": "verified os.Root confinement on wazero + wasip and EPERM on guest symlink creation"
+    },
+    {
+      "check_id": "AUDIT_T12_K8S_CROSS_PROVIDER_PTR_SLICE",
+      "target_file": "pkg/provider/kubernetes/crd/kubernetes.go",
+      "passed": true,
+      "detail": "verified *[]string empty-list deny-all across CRD, Gateway, and Ingress providers"
+    }
+  ]
+}

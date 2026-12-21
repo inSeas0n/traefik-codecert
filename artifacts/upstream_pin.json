@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0.0",
+  "upstream_repo": "https://github.com/traefik/traefik",
+  "upstream_git_url": "https://github.com/traefik/traefik.git",
+  "tag": "v3.8.3",
+  "commit_sha": "c2f95b0c01003af5c1807f2fe7d1ab75948b8de0",
+  "license": "MIT",
+  "language": "go",
+  "go_mod_toolchain_declared": "go1.27.5",
+  "go_mod_version_declared": "1.27.0",
+  "cgo_enabled": 0,
+  "digest_normalization": "LF (\\r\\n -> \\n)",
+  "pinned_files_count": 28,
+  "files": [
+    {
+      "path": "go.mod",
+      "sha256": "d42db7b4e8202ae3168de98e9b1df58af16fa91b2d1ae4c4766feb488d607d2d",
+      "lf_bytes": 22289,
+      "lines": 435
+    },
+    {
+      "path": "pkg/middlewares/compress/acceptencoding.go",
+      "sha256": "cae6b1db8ac337ad48e90c3ae90e84c2338810708739093593813635ffe7cd64",
+      "lf_bytes": 4124,
+      "lines": 144
+    },
+    {
+      "path": "pkg/middlewares/compress/compress.go",
+      "sha256": "e3661126db2574e08e771ee4ad6c8baeddbcde02ada3adfcad3bbde53073c55b",
+      "lf_bytes": 7626,
+      "lines": 255
+    },
+    {
+      "path": "pkg/middlewares/customerrors/custom_errors.go",
+      "sha256": "9ee1eeb3034c8e419d5e3e97b72276e692703adfb03d0518fec8cd07a6287ee8",
+      "lf_bytes": 12046,
+      "lines": 406
+    },
+    {
+      "path": "pkg/middlewares/ingressnginx/interpolation.go",
+      "sha256": "0486e22f11fbe10a348cd45fdb51d9fd14765a783b1fcd2e5ed3dd5d5973eddc",
+      "lf_bytes": 5836,
+      "lines": 187
+    },
+    {
+      "path": "pkg/middlewares/ingressnginx/request_uri.go",
+      "sha256": "a907a8eeaad86a01065a34bbfd32b981177667491e63bc80ff161dadf0069c5c",
+      "lf_bytes": 952,
+      "lines": 30
+    },
+    {
+      "path": "pkg/middlewares/ingressnginx/rewritetarget/rewrite_target.go",
+      "sha256": "720cb13463e7794a0e502a138b89849c088660669543af99a8f47932f4996f67",
+      "lf_bytes": 5925,
+      "lines": 176
+    },
+    {
+      "path": "pkg/middlewares/ingressnginx/snippet/connectionheader.go",
+      "sha256": "b2985f24bbc79ee4c43f1d39189add4c9f9ab2ef255abfc473202aa6b49b46fd",
+      "lf_bytes": 2143,
+      "lines": 73
+    },
+    {
+      "path": "pkg/middlewares/ingressnginx/snippet/snippet.go",
+      "sha256": "3a3722ded83214c4902f37282fb09c909e8b4c87e42f3a096851062447bce2cb",
+      "lf_bytes": 25372,
+      "lines": 687
+    },
+    {
+      "path": "pkg/plugins/middlewarewasm.go",
+      "sha256": "bb190639054ee44cf0369908bb3b254d7730a62b1e232a13b5a83e430d581c8d",
+      "lf_bytes": 5142,
+      "lines": 166
+    },
+    {
+      "path": "pkg/plugins/wasip.go",
+      "sha256": "43f3f6790a8e6f5079fbd295ffe74be2ce37bebca1dd34d0ca9ea94cdd23eeb8",
+      "lf_bytes": 1732,
+      "lines": 60
+    },
+    {
+      "path": "pkg/plugins/wasip_mounts.go",
+      "sha256": "c939c957ad8f4aea4d3ddbdf2b8d08e371acec465058622e0ae7175789141fad",
+      "lf_bytes": 11162,
+      "lines": 390
+    },
+    {
+      "path": "pkg/plugins/wazero_mounts.go",
+      "sha256": "6d651f66bb859e7f7ad703a04091bf3b9f3d62f98503fdebd8a206d46c3c2515",
+      "lf_bytes": 8047,
+      "lines": 278
+    },
+    {
+      "path": "pkg/provider/file/file.go",
+      "sha256": "3e2fc480dabced6fd8c924e510d0426bb98fc20bd00af483559d3f0ec5e51b5f",
+      "lf_bytes": 15268,
+      "lines": 519
+    },
+    {
+      "path": "pkg/provider/kubernetes/crd/kubernetes.go",
+      "sha256": "3da235d56cdd5d181edbf5e0a4353259ab029df2ab5fb89f14b060ba0c5ee557",
+      "lf_bytes": 67753,
+      "lines": 1933
+    },
+    {
+      "path": "pkg/provider/kubernetes/crd/kubernetes_http.go",
+      "sha256": "fed085b3767907dff69a19ce001c957562c29787bb8f7ac1c821344a66f5920c",
+      "lf_bytes": 35933,
+      "lines": 1007
+    },
+    {
+      "path": "pkg/provider/kubernetes/gateway/kubernetes.go",
+      "sha256": "79450aeca3047551ad32ca17f80f9d6e48e392596b75f57c54efcd12da702af9",
+      "lf_bytes": 110159,
+      "lines": 2778
+    },
+    {
+      "path": "pkg/provider/kubernetes/ingress/kubernetes.go",
+      "sha256": "79dcf1aff6e20d5ccf63a22d21ae995d833821e270b75f48c49b3541650ec8ed",
+      "lf_bytes": 36991,
+      "lines": 1043
+    },
+    {
+      "path": "pkg/proxy/fast/connpool.go",
+      "sha256": "a0cee6ab9534b28fb1235b7e12bfc8e61e3f6721503510c1be106d28da9ce574",
+      "lf_bytes": 18200,
+      "lines": 638
+    },
+    {
+      "path": "pkg/proxy/fast/proxy.go",
+      "sha256": "555bacc496f7bf35f61501eb7d26cf46d80d2eb7c715f8bfa45b25d120e5ddaf",
+      "lf_bytes": 14163,
+      "lines": 500
+    },
+    {
+      "path": "pkg/proxy/httputil/proxy.go",
+      "sha256": "895fcdf69ea936037c67aeff65896b2e6a14db69e8338de9a513d052469cb3dd",
+      "lf_bytes": 9215,
+      "lines": 284
+    },
+    {
+      "path": "pkg/server/aggregator.go",
+      "sha256": "3300bf4462f63d50c2f797aacaeb1dee19f3e28d28b673a504709b654777c883",
+      "lf_bytes": 18194,
+      "lines": 514
+    },
+    {
+      "path": "pkg/server/router/tcp/manager.go",
+      "sha256": "91626eea85ca210b37fd2ea141f44de0476af90f4a1fa95fac470a006bc75091",
+      "lf_bytes": 15235,
+      "lines": 398
+    },
+    {
+      "path": "pkg/server/routerfactory.go",
+      "sha256": "a46850e66b5610c8f642e9aff850377331a71f6cf9c5b39180ee5298a084430d",
+      "lf_bytes": 5091,
+      "lines": 157
+    },
+    {
+      "path": "pkg/server/server_entrypoint_tcp.go",
+      "sha256": "857b0858d07a647dbd67244dc6ec919a0c5fe4219e4393e1c80c26794ab2efc2",
+      "lf_bytes": 36730,
+      "lines": 1126
+    },
+    {
+      "path": "pkg/server/server_entrypoint_tcp_http3.go",
+      "sha256": "18d9ec2ea68921d4c23d97eec26fc0cec0b91345b12504906eb02d6f50bbc730",
+      "lf_bytes": 5449,
+      "lines": 175
+    },
+    {
+      "path": "pkg/server/service/kerberos/roundtripper.go",
+      "sha256": "fabdb18c7bcdd99178f741561ac3164c2e9b2608554499861eaad7f0a481a82f",
+      "lf_bytes": 5130,
+      "lines": 133
+    },
+    {
+      "path": "pkg/tcp/tls.go",
+      "sha256": "2550c12652977122647b00611d608860adfa14076a75902f570f2a3c7641e24b",
+      "lf_bytes": 2231,
+      "lines": 92
+    }
+  ],
+  "file_sha256": {
+    "go.mod": "d42db7b4e8202ae3168de98e9b1df58af16fa91b2d1ae4c4766feb488d607d2d",
+    "pkg/middlewares/compress/acceptencoding.go": "cae6b1db8ac337ad48e90c3ae90e84c2338810708739093593813635ffe7cd64",
+    "pkg/middlewares/compress/compress.go": "e3661126db2574e08e771ee4ad6c8baeddbcde02ada3adfcad3bbde53073c55b",
+    "pkg/middlewares/customerrors/custom_errors.go": "9ee1eeb3034c8e419d5e3e97b72276e692703adfb03d0518fec8cd07a6287ee8",
+    "pkg/middlewares/ingressnginx/interpolation.go": "0486e22f11fbe10a348cd45fdb51d9fd14765a783b1fcd2e5ed3dd5d5973eddc",
+    "pkg/middlewares/ingressnginx/request_uri.go": "a907a8eeaad86a01065a34bbfd32b981177667491e63bc80ff161dadf0069c5c",
+    "pkg/middlewares/ingressnginx/rewritetarget/rewrite_target.go": "720cb13463e7794a0e502a138b89849c088660669543af99a8f47932f4996f67",
+    "pkg/middlewares/ingressnginx/snippet/connectionheader.go": "b2985f24bbc79ee4c43f1d39189add4c9f9ab2ef255abfc473202aa6b49b46fd",
+    "pkg/middlewares/ingressnginx/snippet/snippet.go": "3a3722ded83214c4902f37282fb09c909e8b4c87e42f3a096851062447bce2cb",
+    "pkg/plugins/middlewarewasm.go": "bb190639054ee44cf0369908bb3b254d7730a62b1e232a13b5a83e430d581c8d",
+    "pkg/plugins/wasip.go": "43f3f6790a8e6f5079fbd295ffe74be2ce37bebca1dd34d0ca9ea94cdd23eeb8",
+    "pkg/plugins/wasip_mounts.go": "c939c957ad8f4aea4d3ddbdf2b8d08e371acec465058622e0ae7175789141fad",
+    "pkg/plugins/wazero_mounts.go": "6d651f66bb859e7f7ad703a04091bf3b9f3d62f98503fdebd8a206d46c3c2515",
+    "pkg/provider/file/file.go": "3e2fc480dabced6fd8c924e510d0426bb98fc20bd00af483559d3f0ec5e51b5f",
+    "pkg/provider/kubernetes/crd/kubernetes.go": "3da235d56cdd5d181edbf5e0a4353259ab029df2ab5fb89f14b060ba0c5ee557",
+    "pkg/provider/kubernetes/crd/kubernetes_http.go": "fed085b3767907dff69a19ce001c957562c29787bb8f7ac1c821344a66f5920c",
+    "pkg/provider/kubernetes/gateway/kubernetes.go": "79450aeca3047551ad32ca17f80f9d6e48e392596b75f57c54efcd12da702af9",
+    "pkg/provider/kubernetes/ingress/kubernetes.go": "79dcf1aff6e20d5ccf63a22d21ae995d833821e270b75f48c49b3541650ec8ed",
+    "pkg/proxy/fast/connpool.go": "a0cee6ab9534b28fb1235b7e12bfc8e61e3f6721503510c1be106d28da9ce574",
+    "pkg/proxy/fast/proxy.go": "555bacc496f7bf35f61501eb7d26cf46d80d2eb7c715f8bfa45b25d120e5ddaf",
+    "pkg/proxy/httputil/proxy.go": "895fcdf69ea936037c67aeff65896b2e6a14db69e8338de9a513d052469cb3dd",
+    "pkg/server/aggregator.go": "3300bf4462f63d50c2f797aacaeb1dee19f3e28d28b673a504709b654777c883",
+    "pkg/server/router/tcp/manager.go": "91626eea85ca210b37fd2ea141f44de0476af90f4a1fa95fac470a006bc75091",
+    "pkg/server/routerfactory.go": "a46850e66b5610c8f642e9aff850377331a71f6cf9c5b39180ee5298a084430d",
+    "pkg/server/server_entrypoint_tcp.go": "857b0858d07a647dbd67244dc6ec919a0c5fe4219e4393e1c80c26794ab2efc2",
+    "pkg/server/server_entrypoint_tcp_http3.go": "18d9ec2ea68921d4c23d97eec26fc0cec0b91345b12504906eb02d6f50bbc730",
+    "pkg/server/service/kerberos/roundtripper.go": "fabdb18c7bcdd99178f741561ac3164c2e9b2608554499861eaad7f0a481a82f",
+    "pkg/tcp/tls.go": "2550c12652977122647b00611d608860adfa14076a75902f570f2a3c7641e24b"
+  }
+}

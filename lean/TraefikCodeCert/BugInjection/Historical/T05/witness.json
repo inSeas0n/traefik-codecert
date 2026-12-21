@@ -1,0 +1,14 @@
+{
+  "bug_id": "T05",
+  "case_id": "T05_CVE-2026-88004",
+  "advisory_id": "CVE-2026-88004",
+  "upstream_fix_commit": "55bbda4f65e0f9c533c870983a767a7081126db7",
+  "patch": "patches/T05_request_trailer_smuggling.diff",
+  "witness_token": "WITNESS_T05_REQUEST_TRAILER_SMUGGLING",
+  "target_files": [
+    "pkg/proxy/httputil/proxy.go"
+  ],
+  "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T05/Disproof.lean",
+  "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T05.t05_disproof_buggy_violates_spec",
+  "summary": "httputil rewriteRequestBuilder forwarded untrusted client request trailer values to backends after middleware sanitization"
+}

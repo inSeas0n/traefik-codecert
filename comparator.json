@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "challenge_module": "Challenge",
+  "solution_module": "TraefikCodeCert",
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "permitted_axioms": [
+    "propext"
+  ],
+  "enable_nanoda": true,
+  "theorems": [
+    "TraefikCodeCert.Proofs.TlsIsolationProofs.t01_file_ca_fail_closed_sound",
+    "TraefikCodeCert.Proofs.TlsIsolationProofs.t02_entrypoint_tls_isolation_sound",
+    "TraefikCodeCert.Proofs.TlsIsolationProofs.t03_trailing_dot_conflict_sound",
+    "TraefikCodeCert.Proofs.TlsIsolationProofs.t04_tcp_tls_handshake_bounded_sound",
+    "TraefikCodeCert.Proofs.HeaderFirewallProofs.t05_request_trailers_stripped_sound",
+    "TraefikCodeCert.Proofs.HeaderFirewallProofs.t06_ingress_auth_identity_derived_sound",
+    "TraefikCodeCert.Proofs.NtlmPoolProofs.t07_proxy_auth_connection_bound_sound",
+    "TraefikCodeCert.Proofs.NtlmPoolProofs.t08_fast_proxy_pool_isolation_sound",
+    "TraefikCodeCert.Proofs.BoundsSandboxProofs.t09_accept_encoding_bounded_sound",
+    "TraefikCodeCert.Proofs.BoundsSandboxProofs.t10_compress_memory_capped_sound",
+    "TraefikCodeCert.Proofs.BoundsSandboxProofs.t11_wasm_root_confinement_sound",
+    "TraefikCodeCert.Proofs.BoundsSandboxProofs.t12_k8s_empty_cross_provider_deny_all_sound",
+    "TraefikCodeCert.Proofs.MasterSoundness.traefik_v3_8_3_master_soundness",
+    "TraefikCodeCert.BugInjection.Historical.T01.t01_disproof_buggy_violates_spec",
+    "TraefikCodeCert.BugInjection.Historical.T02.t02_disproof_buggy_violates_spec",
+    "TraefikCodeCert.BugInjection.Historical.T03.t03_disproof_buggy_violates_spec",
+    "TraefikCodeCert.BugInjection.Historical.T04.t04_disproof_buggy_violates_spec",
+    "TraefikCodeCert.BugInjection.Historical.T05.t05_disproof_buggy_violates_spec",
+    "TraefikCodeCert.BugInjection.Historical.T06.t06_disproof_buggy_violates_spec",
+    "TraefikCodeCert.BugInjection.Historical.T07.t07_disproof_buggy_violates_spec",
+    "TraefikCodeCert.BugInjection.Historical.T08.t08_disproof_buggy_violates_spec",
+    "TraefikCodeCert.BugInjection.Historical.T09.t09_disproof_buggy_violates_spec",
+    "TraefikCodeCert.BugInjection.Historical.T10.t10_disproof_buggy_violates_spec",
+    "TraefikCodeCert.BugInjection.Historical.T11.t11_disproof_buggy_violates_spec",
+    "TraefikCodeCert.BugInjection.Historical.T12.t12_disproof_buggy_violates_spec"
+  ],
+  "file_sha256": {
+    "lean/lake-manifest.json": "5d30ab763edde2a50a37f2b8f60f5ab0b6021e0ab5267f54b8ce64f1a7836cd6",
+    "lean/lakefile.toml": "ef9db9d2696cd8c617df4375ab545730fa8212e2c258ac115c6ef8e60b6d0705",
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+  },
+  "comparator_hash": "bf14fb3521348a73ec074fc1ea9e6977fa53a3ca12d7364770f757675ea5a39f",
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 25
+  }
+}

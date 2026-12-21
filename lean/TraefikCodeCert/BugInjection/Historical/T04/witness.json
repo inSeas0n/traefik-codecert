@@ -1,0 +1,16 @@
+{
+  "bug_id": "T04",
+  "case_id": "T04_GHSA-7vpc-68c2-vjw4",
+  "advisory_id": "GHSA-7vpc-68c2-vjw4",
+  "upstream_fix_commit": "2472a325af9f6b4d55ba3db0fc580cad11ec2e4f",
+  "patch": "patches/T04_tcp_tls_handshake_timeout.diff",
+  "witness_token": "WITNESS_T04_TCP_TLS_HANDSHAKE_TIMEOUT",
+  "target_files": [
+    "pkg/tcp/tls.go",
+    "pkg/server/router/tcp/manager.go",
+    "pkg/server/routerfactory.go"
+  ],
+  "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T04/Disproof.lean",
+  "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T04.t04_disproof_buggy_violates_spec",
+  "summary": "TCP router TLSHandler omitted HandshakeTimeout from entryPoint ReadTimeout, allowing stalled TLS handshakes to hang indefinitely"
+}

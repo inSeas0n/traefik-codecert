@@ -1,0 +1,14 @@
+{
+  "bug_id": "T01",
+  "case_id": "T01_GHSA-m3gr-xf9r-m4pm",
+  "advisory_id": "GHSA-m3gr-xf9r-m4pm",
+  "upstream_fix_commit": "91b05e57bfa6c59d2785aece2eed72c1f36185cf",
+  "patch": "patches/T01_file_mtls_unreadable_ca.diff",
+  "witness_token": "WITNESS_T01_FILE_MTLS_UNREADABLE_CA",
+  "target_files": [
+    "pkg/provider/file/file.go"
+  ],
+  "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T01/Disproof.lean",
+  "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T01.t01_disproof_buggy_violates_spec",
+  "summary": "File provider ignored unreadable CA files (continue) instead of retaining them to fail closed"
+}

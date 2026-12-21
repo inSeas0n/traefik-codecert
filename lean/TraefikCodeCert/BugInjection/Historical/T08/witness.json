@@ -1,0 +1,15 @@
+{
+  "bug_id": "T08",
+  "case_id": "T08_GHSA-53qr-784g-cj35",
+  "advisory_id": "GHSA-53qr-784g-cj35",
+  "upstream_fix_commit": "30800cf13bf30eb36587b6b23eded474d4102050",
+  "patch": "patches/T08_fastproxy_ntlm_pool_leak.diff",
+  "witness_token": "WITNESS_T08_FASTPROXY_NTLM_POOL_LEAK",
+  "target_files": [
+    "pkg/proxy/fast/connpool.go",
+    "pkg/proxy/fast/proxy.go"
+  ],
+  "lean_disproof_file": "lean/TraefikCodeCert/BugInjection/Historical/T08/Disproof.lean",
+  "lean_disproof_theorem": "TraefikCodeCert.BugInjection.Historical.T08.t08_disproof_buggy_violates_spec",
+  "summary": "FastProxy lacked stickyConnPools isolation, returning NTLM/Negotiate-authenticated backend sockets to the global shared idle pool"
+}
