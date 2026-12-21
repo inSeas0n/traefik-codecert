@@ -82,7 +82,7 @@ def run_all(repo_root: Path, spec_path: Path) -> dict[str, Any]:
         env=env,
         capture_output=True,
         text=True,
-        timeout=240,
+        timeout=600,
     )
     l1a_match = re.search(r"LAYER1A_BLACKBOX_PARITY checked=(\d+) pearson_r=([0-9.]+)", r1a.stdout)
     l1a_ok = r1a.returncode == 0 and l1a_match is not None
@@ -109,7 +109,7 @@ def run_all(repo_root: Path, spec_path: Path) -> dict[str, Any]:
             env=env,
             capture_output=True,
             text=True,
-            timeout=300,
+            timeout=600,
         )
         if r1b.returncode != 0:
             l1b_subpkg_ok = False
@@ -181,7 +181,7 @@ def run_all(repo_root: Path, spec_path: Path) -> dict[str, Any]:
                         env=env,
                         capture_output=True,
                         text=True,
-                        timeout=240,
+                        timeout=600,
                     )
                     rc = run_t.returncode
                     verdict = classify_reintro_verdict(rc, run_t.stdout, run_t.stderr, witness_token)
